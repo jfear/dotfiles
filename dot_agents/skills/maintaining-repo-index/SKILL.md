@@ -13,6 +13,7 @@ license: MIT
 - The index lives at the root only. Adding or editing an entry must never modify an indexed directory.
 
 During research or exploration, if a third-party repository would be useful:
+
 1. Shallow-clone it into `~/Sources` with `~/Sources/shallow-clone <url>` (do not use a full `git clone`).
 2. Run the check script below, then add an entry for it to `~/Sources/index.json`.
 3. Re-run the check script immediately after updating `index.json` and fix every reported problem before finishing.
@@ -35,6 +36,7 @@ Add `--json` for machine-readable output or `--no-hints` to omit hints. The scri
 Always re-run the checker after any update to `index.json`—adding, refreshing, or removing entries—and fix every error until it exits 0 before finishing.
 
 For each missing directory:
+
 1. Use the script's hints (git remote, README title/summary, agent files, manifests, top-level layout) and inspect only lightweight signals. Do not deeply traverse large repositories.
 2. Read `AGENTS.md`/`CLAUDE.md` if present, plus enough of the README to state the purpose accurately.
 3. Add one entry keyed by the exact directory name. Preserve all existing entries unless the owner asks to refresh them.

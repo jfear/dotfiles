@@ -45,8 +45,9 @@ chezmoi's source directory**: the untracked local
   `python3 ~/.agents/skills/maintaining-repo-index/scripts/index_check.py <root>`;
   load skill edits via `/reload` or a fresh session.
 - `dot_config/openspec/` — OpenSpec `agentic-workflow` schema and Markdown
-  templates (also merged from `~/Projects/agent-skills`). Copied verbatim; the
-  schema's long prose lines intentionally exceed 80-char lint limits.
+  templates (also merged from `~/Projects/agent-skills`). Schema prose copied
+  verbatim; `schema.yaml` carries a `# yamllint disable rule:line-length`
+  header and a `---` document-start marker instead of reflowing long lines.
 - `dot_config/zellij/config.kdl` — zellij config (full commented default
   file; active settings include the `main` singleton session, catppuccin-mocha
   theme, zsh panes). Validated with `zellij setup --check`.

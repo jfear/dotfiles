@@ -1,3 +1,5 @@
+# yamllint disable rule:line-length
+---
 name: agentic-workflow
 version: 1
 description: Spec-driven workflow with durable Superpowers planning and verification artifacts
@@ -253,7 +255,7 @@ artifacts:
       - plan
 
 apply:
-  requires: [ plan ]
+  requires: [plan]
   tracks: tasks.md
   instruction: |
     Read context files, work through pending tasks, mark complete as you go.
