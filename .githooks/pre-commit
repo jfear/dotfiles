@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Pre-commit hook for the dotfiles repository.
+#
+# 1. Blocks staged content that looks like a secret or credential.
+# 2. Warns when a tracked top-level path is not a chezmoi target and is
+#    missing from .chezmoiignore (chezmoi would try to create it in $HOME).
+#
+# Install once per clone/machine:
+#   git config core.hooksPath .githooks
+set -uo pipefail
+
+root=$(git rev-parse --show-toplevel)
+fail=0
+
+# --- 1. Secret scan over staged content ---------------------------------
+# Matches: key=value style assignments for sensitive names, well-known
+# provider token formats, and private key blocks.
+pattern='(^|[^A-Za-z0-9_])(api[_-]?key|apikey|access[_-]?token|auth[_-]?token|secret|passwd|password|private[_-]?key|credentials?)[[:space:]]*[:=][[:space:]]*[^[:space:]]{4,}|BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{22,}|xox[baprs]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|glpat-[A-Za-z0-9_-]{20}|sk-[A-Za-z0-9]{32,}'
+
+# Optional gitleaks scan as well, when installed.
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks protect --staged --redact --exit-code 1; then
+    echo "pre-commit: gitleaks reported potential secrets above." >&2
+    fail=1
+  fi
+fi
+
+# Exempt paths (see .secrets-allowlist).
+allow_re=""
+if [ -f "$root/.secrets-allowlist" ]; then
+  allow_re=$(grep -Ev '^[[:space:]]*(#|$)' "$root/.secrets-allowlist" | paste -sd'|')
+fi
+
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  if [ -n "$allow_re" ] && printf '%s\n' "$f" | grep -qE "^($allow_re)$"; then
+    continue
+  fi
+  if ! git cat-file -e ":$f" 2>/dev/null; then
+    continue
+  fi
+  if hits=$(git show ":$f" | grep -inE "$pattern"); then
+    echo "pre-commit: potential secret(s) staged in '$f':" >&2
+    printf '%s\n' "$hits" | head -n 10 >&2
+    fail=1
+  fi
+done
+
+if [ "$fail" -ne 0 ]; then
+  cat >&2 <<'EOF'
+pre-commit: COMMIT BLOCKED — potential secrets detected.
+Remove the values from tracked files. Machine-local/sensitive config belongs
+in untracked files (~/.bashrc.d/*.sh, ~/.config/chezmoi/chezmoi.toml).
+If a hit is a false positive, add an anchored path to .secrets-allowlist with
+a justification comment — never blanket-disable this hook.
+EOF
+fi
+
+# --- 2. Chezmoi coverage check ------------------------------------------
+ignore="$root/.chezmoiignore"
+for entry in $(git ls-files | cut -d/ -f1 | sort -u); do
+  case "$entry" in
+    dot_*|empty_*|create_*|modify_*|symlink_*|once_*|run_*|scripts_*|.chezmoi*)
+      continue ;;
+  esac
+  if ! grep -qxF -- "$entry" "$ignore" 2>/dev/null; then
+    echo "pre-commit: '$entry' is tracked but not a chezmoi target and missing from .chezmoiignore — chezmoi would create ~/$entry" >&2
+    fail=1
+  fi
+done
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: add it to .chezmoiignore (or rename with a chezmoi attribute) and re-stage." >&2
+  exit 1
+fi
+
+exit 0

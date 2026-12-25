@@ -1,0 +1,12 @@
+# Example chezmoi configuration — copy to ~/.config/chezmoi/chezmoi.toml and
+# adjust. The real file stays OUT of the repository; NEVER commit real values.
+# Placeholder values only in this example.
+
+# Where this repository lives on the machine (chezmoi's git source dir).
+sourceDir = "~/Projects/dotfiles"
+
+[data]
+  # Template variables consumed by .tmpl files. Add only NON-secret values
+  # here; anything sensitive belongs in a secret manager or an env var.
+  # Example:
+  #   defaultEditor = "nvim"

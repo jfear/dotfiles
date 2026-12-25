@@ -1,0 +1,7 @@
+# Files in this repository that chezmoi must NOT manage (i.e. never create in
+# $HOME or dot `chezmoi add`). Keep this list in sync with non-config files.
+AGENTS.md
+README.md
+chezmoi.toml.example
+.secrets-allowlist
+.githooks

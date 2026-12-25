@@ -1,37 +1,97 @@
 # dotfiles
 
-Personal shell and git config, laid out with `dot_`-prefixed files that map to
-home paths (`.bashrc`, `.config/...`, `.gitconfig`).
+Personal shell and git config, managed with
+[chezmoi](https://www.chezmoi.io) (v2.75.0 on this host). **This repository is
+chezmoi's source directory**: the untracked local
+`~/.config/chezmoi/chezmoi.toml` sets `sourceDir = "~/Projects/dotfiles"`.
 
-## Layout and load order
+## Usage
 
-- `dot_bashrc` sources `/etc/bashrc`, then every `~/.config/bash/*.sh` in
-  numeric order, then untracked local overrides in `~/.bashrc.d/*.sh`.
-- `dot_config/bash/` snippets:
-  - `00-helpers.sh` — `prepend_path`/`append_path`, `export_*` guards, small
-    utilities (`has`, `addenv`, `mkcd`, `extract`, `backup`).
-  - `01-env.sh` — PATH (`~/.local/bin`, `~/bin`, `~/.pixi/bin`, `~/.cargo/bin`),
-    Proton Pass SSH agent socket, libvirt URI.
-  - `02-aliases.sh` — `EDITOR=nvim` if present, else `vi`.
-  - `50-toolbox.sh` — toolbox-only: loads `toolboxes/_common.sh` and
-    `toolboxes/$TOOLBOX_NAME.sh`, runs `setup()` once per container lifetime
-    (guarded by `/.first_run`).
-  - `60-tooling.sh` — `gh` completion and `starship` init.
-  - `99-toolbox-nu.sh` — inside toolbox, auto-exec nushell unless `TB_NO_NU`.
-- `dot_config/bash/toolboxes/`: `_common.sh` helpers (`install_dependencies`,
-  `enable_copr`, `expose` via `flatpak-spawn --host`) and one `<toolbox>.sh` per
-  toolbox.
-- `dot_gitconfig` — github/gist credential helper uses `gh auth`.
+- `chezmoi apply` — install/update dotfiles in `$HOME` (`--force` to overwrite
+  a target that drifted outside chezmoi)
+- `chezmoi add ~/.somefile` — start managing a new file
+- `chezmoi status` / `chezmoi diff` — inspect pending changes before applying
+- Regular git works in this directory too; `chezmoi update` = pull + apply
+- Target naming: `dot_bashrc` → `~/.bashrc`, `dot_config/app/` → `~/.config/app/`;
+  templates are `*.tmpl`, rendered with values from the local `chezmoi.toml`
+
+## Layout
+
+- `dot_bashrc` — sources `/etc/bashrc`. Machine-local extras belong in
+  untracked `~/.bashrc.d/*.sh`, never committed.
+- `dot_gitconfig` — GitHub credentials via `gh auth` helper,
+  `init.defaultBranch = main`.
+- `chezmoi.toml.example` — annotated template for the **untracked**
+  `~/.config/chezmoi/chezmoi.toml`; placeholders only, never real values.
+- `.chezmoiignore` — repo files chezmoi must not manage (`AGENTS.md`, hooks,
+  this example file). Every tracked top-level path must either carry a chezmoi
+  attribute (`dot_`, `create_`, …) or be listed here — the pre-commit hook
+  enforces this.
+- `.githooks/pre-commit` — secrets scanner + chezmoi coverage check (below).
+- `.secrets-allowlist` — anchored exempt paths for the scanner.
+- The earlier ordered-bash-snippet / toolbox layout was removed; see git
+  history.
+
+## Pre-commit hook
+
+`.githooks/pre-commit` runs on every commit and:
+
+1. blocks staged content matching secret patterns — sensitive-name `key = value`
+   assignments, provider token formats (`ghp_…`, `AKIA…`, `sk-…`, GitHub PATs,
+   Slack, Google, GitLab), and private-key blocks; also runs `gitleaks` when
+   installed;
+2. fails if a tracked top-level path is neither a chezmoi target nor listed in
+   `.chezmoiignore` (otherwise chezmoi would create junk in `$HOME`).
+
+Enable once per clone/machine:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+False positives: add the anchored path with a justification comment to
+`.secrets-allowlist` — never blanket-disable the hook.
+
+## Secrets policy (MANDATORY — always check before committing)
+
+This repository is public-safe by intent: **never commit secrets or sensitive
+information** (tokens, passwords, API keys, private keys, hostnames/paths that
+leak personal info). The pre-commit hook enforces pattern checks, but a hook
+can be bypassed — before every `git commit`:
+
+1. Review the exact staged diff: `git diff --cached`.
+2. Scan the staged content for secret patterns:
+   ```bash
+   git diff --cached | grep -inE 'token|password|secret|api[_-]?key|BEGIN [A-Z ]*PRIVATE KEY|ghp_|gho_|ghs_|ghu_|ghr_|xox[baprs]-|AKIA[0-9A-Z]{16}'
+   ```
+   Any hit must be resolved (removed or moved out of tracked files) before
+   committing. A clean grep is not proof of safety — also eyeball the diff.
+
+Secrets never go in tracked files, ever:
+
+- Machine-local or sensitive values live in **untracked** files
+  (`~/.bashrc.d/*.sh`, `~/.config/chezmoi/chezmoi.toml`, chezmoi-ignored
+  paths).
+- Use chezmoi mechanisms for anything sensitive:
+  - `chezmoi ignore` / `.chezmoiignore` for files that must never be added.
+  - Template variables sourced from the local (untracked) config file, or
+    secret-manager integrations — never hardcoded values.
+  - `chezmoi status` / `chezmoi diff` to confirm what would land.
+- If a secret is ever committed, treat it as compromised: rotate it
+  immediately, then purge history (and force-push only after rotation).
 
 ## Conventions
 
-- Keep numeric snippet ordering meaningful; syntax-check edits with
-  `bash -n <file>` and test inside a toolbox for container-only snippets.
-- Per-toolbox packages belong in `setup()` in `toolboxes/<name>.sh` or the
-  toolbox image, not in shared snippets.
+- Syntax-check shell files with `bash -n <file>` before committing.
 - `~/.bashrc.d/` is for machine-local overrides and is never committed.
+- Rendered values in templates come from `[data]` in the untracked local
+  config; keep `chezmoi.toml.example` in sync with any new variables.
 
 ## TODO
 
-- [ ] Document the deployment mechanism for `dot_` files to `$HOME`.
-- [ ] Confirm whether `nu` is still expected in the toolbox image.
+- [x] Migrate the repo to a chezmoi source tree (done — `sourceDir` points
+      here; the old default clone was moved to `~/.local/share/chezmoi.bak-*`)
+- [x] Untracked local `chezmoi.toml` + tracked `chezmoi.toml.example`
+- [x] Pre-commit hook enforcing the secrets policy
+- [ ] Re-add toolbox/bash-snippet configs as chezmoi templates if still needed
+- [ ] Confirm whether `nu` is still expected in the toolbox image
