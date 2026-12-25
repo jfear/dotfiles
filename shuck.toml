@@ -1,0 +1,12 @@
+# Shuck (shell linter / LSP) config for the chezmoi source tree.
+# pi-lens dispatches zsh analysis to shuck (see ~/.pi-lens/config.json);
+# shellcheck itself has no zsh mode and is skipped for these files.
+
+# Chezmoi target names (dot_zshrc, dot_zshenv) are extensionless, so the
+# dialect can't be inferred from the file name.
+[per-file-shell]
+"dot_z*" = "zsh"
+
+# Dotfile modules live under ~/.config/zsh at runtime (chezmoi-applied), not
+# repo-relative, so `source` targets are runtime-built by design.
+# Source-file directives in dot_zshrc handle the per-file suppressions.

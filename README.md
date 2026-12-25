@@ -4,7 +4,8 @@ Personal shell and git configuration, managed with
 [chezmoi](https://www.chezmoi.io). Files in this repo use chezmoi's target
 naming (`dot_bashrc` → `~/.bashrc`, `dot_config/app/` → `~/.config/app/`).
 
-Managed files: `~/.bashrc`, `~/.gitconfig`, `~/.config/zellij/config.kdl`.
+Managed files: `~/.bashrc`, `~/.zshenv`, `~/.zshrc`, `~/.gitconfig`,
+`~/.config/zellij/config.kdl`, `~/.config/zsh/{helpers,env,aliases,tooling}.zsh`.
 
 ## Deployment
 
@@ -83,6 +84,20 @@ Values that differ per machine belong in **templates**, not hardcoded:
   `chezmoi.toml.example` there as a starting point and keep it in sync.
 - Shell extras that should never be committed go in `~/.bashrc.d/*.sh`
   (sourced by `~/.bashrc`, not managed by chezmoi).
+
+### zsh layout
+
+- `~/.zshenv` → `helpers.zsh`, `env.zsh`, `env.local.zsh` — runs for **every**
+  zsh (scripts, `toolbox run`, ssh commands), so PATH/exports live there, not
+  in `.zshrc`.
+- `~/.zshrc` → history/options/bindkeys/completion, then `aliases.zsh`,
+  `tooling.zsh` (starship, zoxide, fzf via generated `fzf --zsh`), interactive
+  only.
+- **Untracked local seams** (created by hand per machine, never committed —
+  like `~/.bashrc.d`): `~/.config/zsh/env.local.zsh` for machine-specific
+  exports (SSH agent sockets, provider config) and `~/.config/zsh/rc.local.zsh`
+  for interactive aliases/functions. Tracked files stay generic so the same
+  config works on Fedora toolbox and plain Ubuntu/WSL2.
 
 ## Secrets
 

@@ -1,0 +1,18 @@
+# shellcheck shell=zsh
+# Dotfiles source modules from $HOME (chezmoi-applied); runtime-built source
+# paths and out-of-tree targets are inherent to this layout, not defects:
+# shuck: disable-file=C002,C003
+# ~/.zshenv — sourced by EVERY zsh (interactive, scripts, `zsh -c`, ssh
+# non-interactive commands). Keep it lean: environment only, no prompt/bindkeys.
+#
+#   helpers.zsh        path/export helpers (functions, cheap to define)
+#   env.zsh            generic, machine-independent environment (managed)
+#   env.local.zsh      machine-specific exports (UNTRACKED; secrets stay here)
+
+zsh_config="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+
+[[ -f "$zsh_config/helpers.zsh" ]] && source "$zsh_config/helpers.zsh"
+[[ -f "$zsh_config/env.zsh"     ]] && source "$zsh_config/env.zsh"
+[[ -f "$zsh_config/env.local.zsh" ]] && source "$zsh_config/env.local.zsh"
+
+unset zsh_config

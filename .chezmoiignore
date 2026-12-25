@@ -5,3 +5,4 @@ README.md
 chezmoi.toml.example
 .secrets-allowlist
 .githooks
+shuck.toml

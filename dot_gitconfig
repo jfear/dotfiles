@@ -9,3 +9,11 @@
 	name = Justin Fear
 [init]
 	defaultBranch = main
+[alias]
+	st = status -sb
+	co = checkout
+	br = branch
+	ci = commit
+	lg = log --graph --oneline --decorate --date=short
+	unstage = restore --staged
+	amend = commit --amend --no-edit

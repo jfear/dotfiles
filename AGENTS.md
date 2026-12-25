@@ -19,6 +19,15 @@ chezmoi's source directory**: the untracked local
 
 - `dot_bashrc` — sources `/etc/bashrc`. Machine-local extras belong in
   untracked `~/.bashrc.d/*.sh`, never committed.
+- `dot_zshenv` / `dot_zshrc` — zsh entry points: `.zshenv` handles environment
+  (every shell, including non-interactive), `.zshrc` interactive setup only.
+  Both source modules from `dot_config/zsh/`.
+- `dot_config/zsh/` — zsh modules: `helpers.zsh` (path/export helpers),
+  `env.zsh` (generic PATH/EDITOR), `aliases.zsh` (generic aliases),
+  `tooling.zsh` (guarded starship/zoxide/fzf init; fzf loads via generated
+  `fzf --zsh`, no distro paths). Machine-specific values go in **untracked**
+  `~/.config/zsh/env.local.zsh` and `rc.local.zsh` (sourced if present),
+  never in these files.
 - `dot_gitconfig` — GitHub credentials via `gh auth` helper,
   `init.defaultBranch = main`.
 - `dot_config/zellij/config.kdl` — zellij config (full commented default
