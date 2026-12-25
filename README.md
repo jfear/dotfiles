@@ -4,7 +4,7 @@ Personal shell and git configuration, managed with
 [chezmoi](https://www.chezmoi.io). Files in this repo use chezmoi's target
 naming (`dot_bashrc` → `~/.bashrc`, `dot_config/app/` → `~/.config/app/`).
 
-Managed files: `~/.bashrc`, `~/.gitconfig`.
+Managed files: `~/.bashrc`, `~/.gitconfig`, `~/.config/zellij/config.kdl`.
 
 ## Deployment
 

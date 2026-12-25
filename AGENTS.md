@@ -21,6 +21,9 @@ chezmoi's source directory**: the untracked local
   untracked `~/.bashrc.d/*.sh`, never committed.
 - `dot_gitconfig` — GitHub credentials via `gh auth` helper,
   `init.defaultBranch = main`.
+- `dot_config/zellij/config.kdl` — zellij config (full commented default
+  file; active settings include the `main` singleton session, catppuccin-mocha
+  theme, zsh panes). Validated with `zellij setup --check`.
 - `chezmoi.toml.example` — annotated template for the **untracked**
   `~/.config/chezmoi/chezmoi.toml`; placeholders only, never real values.
 - `.chezmoiignore` — repo files chezmoi must not manage (`AGENTS.md`, hooks,
@@ -61,9 +64,11 @@ can be bypassed — before every `git commit`:
 
 1. Review the exact staged diff: `git diff --cached`.
 2. Scan the staged content for secret patterns:
+
    ```bash
    git diff --cached | grep -inE 'token|password|secret|api[_-]?key|BEGIN [A-Z ]*PRIVATE KEY|ghp_|gho_|ghs_|ghu_|ghr_|xox[baprs]-|AKIA[0-9A-Z]{16}'
    ```
+
    Any hit must be resolved (removed or moved out of tracked files) before
    committing. A clean grep is not proof of safety — also eyeball the diff.
 
