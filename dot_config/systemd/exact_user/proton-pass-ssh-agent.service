@@ -1,0 +1,22 @@
+[Unit]
+Description=Proton Pass SSH Agent
+Wants=proton-pass-login.service
+After=proton-pass-login.service
+
+[Service]
+EnvironmentFile=%h/.config/proton-pass/pat.env
+Environment=PROTON_PASS_KEY_PROVIDER=fs
+# Remove a stale socket left by an unclean exit, then make sure the session is
+# valid before starting the agent (also recovers if the login unit stayed active
+# while pass-cli dropped its local session state).
+ExecStartPre=/usr/bin/rm -f %h/.ssh/proton-pass-agent.sock
+ExecStartPre=%h/.local/bin/proton-pass-session-ensure
+ExecStart=%h/.local/bin/pass-cli ssh-agent start --socket-path %h/.ssh/proton-pass-agent.sock
+# pass-cli exits 0 when its session disappears, so on-failure alone never
+# restarted the agent. Always restart, with a delay that also avoids the start
+# rate limit while retrying login/network failures.
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

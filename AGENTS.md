@@ -51,6 +51,18 @@ chezmoi's source directory**: the untracked local
 - `dot_config/zellij/config.kdl` — zellij config (full commented default
   file; active settings include the `main` singleton session, catppuccin-mocha
   theme, zsh panes). Validated with `zellij setup --check`.
+- `dot_config/systemd/exact_user/` — user systemd units (proton-pass
+  login/ssh-agent, network-online target) plus `.wants/` enablement symlinks;
+  `exact_` means chezmoi prunes stray files there. Units reference
+  `%h/.config/proton-pass/pat.env` — that file stays **untracked** (secret).
+- `dot_config/environment.d/90-proton-pass.conf` — sets
+  `PROTON_PASS_KEY_PROVIDER=fs` for shells/systemd; pairs with the units above.
+- `dot_config/git/ignore` — global gitignore (`.agent-work`).
+- `dot_config/gh/private_config.yml` — gh CLI config (`co` alias); the
+  `private_` attribute keeps the target at mode 0600. **Never add**
+  `~/.config/gh/hosts.yml` (OAuth token).
+- `dot_config/nvim/` — LazyVim config (was previously only on one machine).
+  `lazy-lock.json` is committed as the plugin version pin.
 - `chezmoi.toml.example` — annotated template for the **untracked**
   `~/.config/chezmoi/chezmoi.toml`; placeholders only, never real values.
 - `.chezmoiignore` — repo files chezmoi must not manage (`AGENTS.md`, hooks,

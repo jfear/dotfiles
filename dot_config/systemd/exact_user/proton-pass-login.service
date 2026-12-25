@@ -1,0 +1,17 @@
+[Unit]
+Description=Proton Pass CLI login
+Requires=user-network-online.target
+After=user-network-online.target
+Before=proton-pass-ssh-agent.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=%h/.config/proton-pass/pat.env
+# Use the filesystem key provider so the session key is shared by systemd
+# services, desktop/toolbox shells, and `just build` (the default kernel
+# keyring is process/session-scoped and causes force-logouts across contexts).
+Environment=PROTON_PASS_KEY_PROVIDER=fs
+ExecStart=%h/.local/bin/proton-pass-session-ensure
+Restart=on-failure
+RestartSec=10
