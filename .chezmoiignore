@@ -6,3 +6,4 @@ chezmoi.toml.example
 .secrets-allowlist
 .githooks
 shuck.toml
+.luarc.json
