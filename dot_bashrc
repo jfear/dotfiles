@@ -3,3 +3,9 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
+# Proton Pass SSH agent socket wiring (shared with zsh via ~/.config/shell).
+# The agent itself runs as a host systemd user service; see that file.
+if [ -f "$HOME/.config/shell/proton-pass.sh" ]; then
+    . "$HOME/.config/shell/proton-pass.sh"
+fi
+

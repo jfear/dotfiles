@@ -57,6 +57,12 @@ chezmoi's source directory**: the untracked local
   `%h/.config/proton-pass/pat.env` — that file stays **untracked** (secret).
 - `dot_config/environment.d/90-proton-pass.conf` — sets
   `PROTON_PASS_KEY_PROVIDER=fs` for shells/systemd; pairs with the units above.
+- `dot_config/shell/proton-pass.sh` — POSIX snippet sourced by **both** zsh
+  (`env.zsh`, hence every zsh incl. scripts) and bash (`dot_bashrc`): exports
+  `SSH_AUTH_SOCK` to the agent socket when present (test only, no fork), else
+  kicks `proton-pass-ssh-agent.service` with `systemctl --user --no-block`
+  (host only — toolboxes share the `$HOME` socket and just export it). Shells
+  are clients; systemd stays the supervisor.
 - `dot_config/git/ignore` — global gitignore (`.agent-work`).
 - `dot_config/gh/private_config.yml` — gh CLI config (`co` alias); the
   `private_` attribute keeps the target at mode 0600. **Never add**
