@@ -18,6 +18,13 @@ require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+    -- language extras (LazyVim core ships no LSP servers — without these,
+    -- Python/Rust/JSON/YAML/TOML get syntax highlighting only)
+    { import = "lazyvim.plugins.extras.lang.python" }, -- ty + ruff (see options.lua), venv-selector
+    { import = "lazyvim.plugins.extras.lang.rust" }, -- rustaceanvim + crates.nvim (uses rustup's rust-analyzer)
+    { import = "lazyvim.plugins.extras.lang.json" },
+    { import = "lazyvim.plugins.extras.lang.yaml" },
+    { import = "lazyvim.plugins.extras.lang.toml" },
     -- import/override with your plugins
     { import = "plugins" },
   },
