@@ -1,0 +1,9 @@
+# ~/.bash_profile — login bash.
+#
+# /etc/profile reads /etc/profile.d/* but NOT ~/.bashrc, and without this file
+# an ssh login shell (Fedora CoreOS logs in as a login shell) never sees
+# ~/.bashrc at all. Sourcing it here is the stock Fedora layout; /etc/bashrc has
+# a BASHRCSOURCED guard, so the double source through /etc/profile is a no-op.
+if [ -f "$HOME/.bashrc" ]; then
+    . "$HOME/.bashrc"
+fi

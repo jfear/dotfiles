@@ -9,3 +9,10 @@ if [ -f "$HOME/.config/shell/proton-pass.sh" ]; then
     . "$HOME/.config/shell/proton-pass.sh"
 fi
 
+# `dev` — enter the homelab devel toolbox through zellij (shared with zsh).
+# Needed here as well as in zsh because dataripper (Fedora CoreOS) logs into
+# bash; ~/.bash_profile pulls this file in at ssh login.
+if [ -f "$HOME/.config/shell/toolbox.sh" ]; then
+    . "$HOME/.config/shell/toolbox.sh"
+fi
+

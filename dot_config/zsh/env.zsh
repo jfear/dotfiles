@@ -25,3 +25,10 @@ fi
 # shuck: disable=C003
 [[ -f "${ZDOTDIR:-$HOME}/.config/shell/proton-pass.sh" ]] &&
     source "${ZDOTDIR:-$HOME}/.config/shell/proton-pass.sh"
+
+# --- devel toolbox entry (`dev`) ----------------------------------------------
+# POSIX snippet shared with bash (~/.bashrc): defines `dev`, which enters the
+# homelab devel toolbox through zellij (or runs one command in it). Defined in
+# .zshenv so `zsh -c dev` and scripts get it, not only interactive shells.
+[[ -f "${ZDOTDIR:-$HOME}/.config/shell/toolbox.sh" ]] &&
+    source "${ZDOTDIR:-$HOME}/.config/shell/toolbox.sh"

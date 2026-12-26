@@ -17,8 +17,13 @@ chezmoi's source directory**: the untracked local
 
 ## Layout
 
-- `dot_bashrc` — sources `/etc/bashrc`. Machine-local extras belong in
-  untracked `~/.bashrc.d/*.sh`, never committed.
+- `dot_bash_profile` — login bash: sources `~/.bashrc`. Without it an ssh login
+  shell (Fedora CoreOS logs in as a login shell) reads only `/etc/profile` and
+  never sees `~/.bashrc`. Safe to double-source: `/etc/bashrc` guards on
+  `BASHRCSOURCED`.
+- `dot_bashrc` — sources `/etc/bashrc`, then the `~/.config/shell/*.sh` snippets
+  below. Machine-local extras belong in untracked `~/.bashrc.d/*.sh`, never
+  committed.
 - `dot_zshenv` / `dot_zshrc` — zsh entry points: `.zshenv` handles environment
   (every shell, including non-interactive), `.zshrc` interactive setup only.
   Both source modules from `dot_config/zsh/`.
@@ -64,6 +69,16 @@ chezmoi's source directory**: the untracked local
   `shared/toolbox/devel/bootstrap.sh`.
 - `dot_config/environment.d/90-proton-pass.conf` — sets
   `PROTON_PASS_KEY_PROVIDER=fs` for shells/systemd; pairs with the units above.
+- `dot_config/shell/toolbox.sh` — POSIX snippet sourced by **both** zsh
+  (`env.zsh`, so every zsh) and bash (`dot_bashrc`, reached at ssh login via
+  `dot_bash_profile`). Defines `dev`: create-if-missing then attach to the fixed
+  `dev` zellij session inside the `homelab-devel` toolbox; `dev <cmd> [args…]`
+  runs one command there instead. `DEV_TOOLBOX`/`DEV_IMAGE`/`DEV_SESSION`
+  override the names. The body is a subshell, so no scratch vars leak out. On
+  dataripper the function shadows the identical `/usr/local/bin/dev` that
+  Ignition deploys from `~/Projects/homelab` (the pre-dotfiles recovery path).
+  Homelab side: `shared/toolbox/devel/{Containerfile,bootstrap.sh,dev}`,
+  `just push-image`, `just bootstrap-remote`.
 - `dot_config/shell/proton-pass.sh` — POSIX snippet sourced by **both** zsh
   (`env.zsh`, hence every zsh incl. scripts) and bash (`dot_bashrc`): exports
   `SSH_AUTH_SOCK` to the agent socket when present (test only, no fork), else
@@ -150,5 +165,8 @@ Secrets never go in tracked files, ever:
       here; the old default clone was moved to `~/.local/share/chezmoi.bak-*`)
 - [x] Untracked local `chezmoi.toml` + tracked `chezmoi.toml.example`
 - [x] Pre-commit hook enforcing the secrets policy
-- [ ] Re-add toolbox/bash-snippet configs as chezmoi templates if still needed
+- [x] Re-add toolbox/bash-snippet configs as chezmoi templates if still needed
+      (`dot_config/shell/toolbox.sh` defines `dev`; the retired per-distro
+      `bash/toolboxes/*` bootstrap stays retired — per-user state now lives in
+      `~/Projects/homelab` `shared/toolbox/devel/bootstrap.sh`)
 - [ ] Confirm whether `nu` is still expected in the toolbox image
