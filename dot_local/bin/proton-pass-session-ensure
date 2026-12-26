@@ -1,0 +1,27 @@
+#!/bin/sh
+# Ensure a usable Proton Pass CLI session exists before starting the SSH agent.
+# Re-login with the PAT from the environment if the session is missing, or reset
+# stale/corrupt local session state first (pass-cli can hit sqlcipher/key
+# mismatches and needs `logout --force` before a fresh PAT login will work).
+set -u
+
+pass_cli="$HOME/.local/bin/pass-cli"
+export PROTON_PASS_KEY_PROVIDER="${PROTON_PASS_KEY_PROVIDER:-fs}"
+
+if out=$("$pass_cli" info 2>&1); then
+    exit 0
+fi
+
+case "$out" in
+    *database*|*encrypt*|*decrypt*|*hmac*|*corrupt*)
+        "$pass_cli" logout --force >/dev/null 2>&1 || true
+        ;;
+esac
+
+if "$pass_cli" login; then
+    exit 0
+fi
+
+# Fall back to a clean local state and one more PAT login attempt.
+"$pass_cli" logout --force >/dev/null 2>&1 || true
+exec "$pass_cli" login

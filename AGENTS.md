@@ -55,6 +55,13 @@ chezmoi's source directory**: the untracked local
   login/ssh-agent, network-online target) plus `.wants/` enablement symlinks;
   `exact_` means chezmoi prunes stray files there. Units reference
   `%h/.config/proton-pass/pat.env` — that file stays **untracked** (secret).
+- `dot_local/bin/` — user scripts installed to `~/.local/bin`:
+  `proton-pass-session-ensure` (re-login/repair helper executed by the
+  Proton Pass systemd units). The top-level `run_install-pass-cli.sh`
+  (a chezmoi `run_` script) installs the pinned `pass-cli` release
+  binary there on every `chezmoi apply`; keep its version/sha256 pins
+  in sync with the same block in `~/Projects/homelab`
+  `shared/toolbox/devel/bootstrap.sh`.
 - `dot_config/environment.d/90-proton-pass.conf` — sets
   `PROTON_PASS_KEY_PROVIDER=fs` for shells/systemd; pairs with the units above.
 - `dot_config/shell/proton-pass.sh` — POSIX snippet sourced by **both** zsh
