@@ -7,7 +7,11 @@
 # Same command on every machine: on the laptop it attaches to the local
 # homelab-devel toolbox, on dataripper to the one shipped by
 # `just push-image dataripper`. zellij keeps the session (and every pane's
-# job) alive across ssh disconnects, which is the point of logging in that way.
+# job) alive across ssh disconnects, which is the point of logging in that
+# way — but only for a user with systemd lingering enabled
+# (loginctl enable-linger <user>). The toolbox runs rootless under
+# user@<uid>.service, and without lingering the last login session closing
+# stops that manager and SIGTERMs the container (exit 143).
 #
 #   dev                      attach to (or create) the fixed `dev` session
 #   dev just check           run one command in the toolbox instead
