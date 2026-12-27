@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "entries": {
+    "maintaining-repo-index": {
+      "description": "Maintain and use index.json catalogs for local directory roots such as ~/Sources and ~/Projects: schema, checker script, and update workflow.",
+      "tags": ["index", "catalog", "projects", "sources", "hygiene"],
+      "whenToUse": [
+        "Looking up which repo or project fits a task",
+        "Adding or refreshing index.json entries, or fixing checker findings"
+      ],
+      "whereToLook": ["SKILL.md", "scripts/"]
+    },
+    "worktrunk": {
+      "description": "Manage git worktrees with worktrunk (wt) instead of raw git worktree: non-interactive flags, command map, and safety guardrails.",
+      "tags": ["git", "worktree", "wt", "branches", "parallel-work"],
+      "whenToUse": [
+        "Creating, listing, switching, or cleaning up git worktrees",
+        "Running parallel agent branches or merging with wt merge"
+      ],
+      "whereToLook": ["SKILL.md"]
+    }
+  }
+}
