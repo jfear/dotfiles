@@ -90,6 +90,11 @@ chezmoi's source directory**: the untracked local
   `private_` attribute keeps the target at mode 0600. **Never add**
   `~/.config/gh/hosts.yml` (OAuth token).
 - `dot_config/nvim/` — LazyVim config (was previously only on one machine).
+- `dot_config/worktrunk/config.toml` — [worktrunk](https://worktrunk.dev) (`wt`)
+  user config, from `wt config create -y`. Currently all commented-out defaults
+  (no active settings); refresh with `wt config create -y` then
+  `chezmoi add ~/.config/worktrunk/config.toml`. Custom `worktree-path` or
+  `[commit.generation]` settings would live here — keep any secrets out.
   `lazy-lock.json` is committed as the plugin version pin.
 - `chezmoi.toml.example` — annotated template for the **untracked**
   `~/.config/chezmoi/chezmoi.toml`; placeholders only, never real values.
