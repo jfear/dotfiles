@@ -410,3 +410,16 @@
 # ## User hooks
 #
 # See `wt hook` (https://worktrunk.dev/hook/) for hook types, execution order, template variables, and examples. User hooks apply to all projects; project hooks (https://worktrunk.dev/config/#project-hooks) apply only to that repository.
+
+# ## Active settings
+#
+# Worktrees live inside the repository under `.worktrees/`, e.g.
+# `~/Projects/myproject/.worktrees/feature-auth`.
+worktree-path = "{{ repo_path }}/.worktrees/{{ branch | sanitize }}"
+
+# Keep each repository's tracked `.gitignore` aware of the worktrees
+# directory: on first worktree creation in a repo, append `.worktrees/` if the
+# exact entry is missing. Lands in the primary worktree so the new worktree
+# stays clean; commit it there to share with teammates. Idempotent.
+[pre-start]
+gitignore-worktrees = "f={{ primary_worktree_path }}/.gitignore; grep -qxF '.worktrees/' \"$f\" 2>/dev/null || { echo '.worktrees/' >> \"$f\"; echo \"worktrunk: added .worktrees/ to $f (commit it to share)\"; }"

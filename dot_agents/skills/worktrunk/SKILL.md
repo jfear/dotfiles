@@ -56,6 +56,10 @@ guess the sibling-directory name.
 
 - User config: `~/.config/worktrunk/config.toml` (managed by chezmoi in
   `~/Projects/dotfiles`; worktree-path template, LLM commit settings).
+- Worktrees land in `<repo>/.worktrees/<sanitized-branch>`; a `pre-start` hook
+  auto-adds `.worktrees/` to the repo's `.gitignore` in the primary worktree on
+  first creation (left uncommitted for the owner to commit; expect it in
+  `git status` of the primary worktree).
 - Project config: `.config/wt.toml` in the repo (hooks, forge, aliases).
 - One-off override: `wt --config-set 'list.full=true' list`.
 - Docs: https://worktrunk.dev

@@ -1,1 +1,5 @@
 .agent-work
+
+# worktrunk worktrees (also auto-added to each project's .gitignore by the
+# wt pre-start hook, so clones on other machines stay covered)
+.worktrees/

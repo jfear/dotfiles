@@ -91,10 +91,13 @@ chezmoi's source directory**: the untracked local
   `~/.config/gh/hosts.yml` (OAuth token).
 - `dot_config/nvim/` — LazyVim config (was previously only on one machine).
 - `dot_config/worktrunk/config.toml` — [worktrunk](https://worktrunk.dev) (`wt`)
-  user config, from `wt config create -y`. Currently all commented-out defaults
-  (no active settings); refresh with `wt config create -y` then
-  `chezmoi add ~/.config/worktrunk/config.toml`. Custom `worktree-path` or
-  `[commit.generation]` settings would live here — keep any secrets out.
+  user config, based on `wt config create -y` (commented reference) plus active
+  settings: `worktree-path` puts worktrees in `<repo>/.worktrees/<branch>`, and
+  a `pre-start` user hook appends `.worktrees/` to each repo's `.gitignore`
+  (primary worktree) on first worktree creation — commit it there to share.
+  `dot_config/git/ignore` also ignores `.worktrees/` machine-wide. Refresh the
+  reference section with `wt config create -y` then
+  `chezmoi add ~/.config/worktrunk/config.toml` — keep any secrets out.
   `lazy-lock.json` is committed as the plugin version pin.
 - `chezmoi.toml.example` — annotated template for the **untracked**
   `~/.config/chezmoi/chezmoi.toml`; placeholders only, never real values.
