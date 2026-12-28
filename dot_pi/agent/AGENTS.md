@@ -29,3 +29,10 @@ Manage git worktrees with [worktrunk](https://worktrunk.dev) (`wt`), not raw
 instructions say otherwise. Follow the `worktrunk` skill for non-interactive
 usage (`-y`, explicit branches, `--no-cd`, `--format json`) and its guardrails
 around `wt merge` and force-removal.
+
+## Local models (ivy)
+
+When using models hosted on ivy, this is a local computer that can only handle
+one request at a time. Fanning out subagents in parallel is not very useful.
+Subagents are still useful for controlling context or using a faster agent for
+simple tasks.
