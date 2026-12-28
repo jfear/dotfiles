@@ -22,11 +22,23 @@ return {
         mason = false,
         cmd = { "vscode-json-language-server", "--stdio" },
       }
-      -- panache: Markdown/Quarto language server + linter (~/.cargo/bin).
+      -- panache: Quarto/Rmarkdown language server + linter (~/.cargo/bin).
       -- Chosen over LazyVim's markdown extra (prettier/markdownlint via npm).
+      -- Plain markdown drops panache-LSP in favor of markdown-oxide below;
+      -- panache still formats markdown via conform (it provides no PKM
+      -- features and two markdown LSPs on one buffer is confusion).
       opts.servers.panache = {
         mason = false, -- cargo-installed binary on PATH; cmd from lspconfig
-        filetypes = { "markdown", "quarto", "rmd" },
+        filetypes = { "quarto", "rmd" },
+      }
+      -- markdown-oxide: PKM markdown LSP (~/.local/bin, pinned in homelab
+      -- bootstrap). Wikilink definitions, backlinks via references, tag +
+      -- link completion, duplicate-name/dead-link diagnostics. Verified
+      -- v0.25.12: it provides NO formatting (no formatting provider, no
+      -- code actions) — markdown formatting stays panache via conform.
+      opts.servers.markdown_oxide = {
+        mason = false, -- ~/.local/bin on PATH; cmd from lspconfig
+        filetypes = { "markdown" },
       }
     end,
   },
