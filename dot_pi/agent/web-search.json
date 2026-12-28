@@ -1,0 +1,6 @@
+{
+  "searchRouting": {
+    "providers": ["keenable", "exa"],
+    "fallbackOn": ["transient", "quota", "network", "invalid-response", "empty"]
+  }
+}
