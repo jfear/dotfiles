@@ -15,9 +15,9 @@
   index before browsing.
 - `~/Research` — durable research notes organized by topic
   (`~/Research/<topic>/`), for findings worth keeping longer than a feature
-  implementation but that don't belong in a codebase. Check `~/Research/index.md`
-  before starting new research; add or update a topic entry when research is
-  written.
+  implementation but that don't belong in a codebase. Check
+  `~/Research/index.md` before starting new research; add or update a topic
+  entry when research is written.
 
 Use the `maintaining-repo-index` skill when looking up, checking, or updating
 either `index.json` catalog.
@@ -32,7 +32,19 @@ around `wt merge` and force-removal.
 
 ## Local models (ivy)
 
-When using models hosted on ivy, this is a local computer that can only handle
-one request at a time. Fanning out subagents in parallel is not very useful.
-Subagents are still useful for controlling context or using a faster agent for
-simple tasks.
+Ivy is a local inference server, the engine queues requests but can only run
+**one at a time**, so parallel fan-out gives no speedup — each concurrent
+request just waits and forces a context switch.
+
+When the current model is `ivy/*` (check the `PI_MODEL` / model id):
+
+- **Do NOT run subagents in parallel.** No multi-`tasks` subagent fan-out, no
+  parallel worker/swarm launches. Run subagents one at a time, sequentially.
+- Subagents are still fine (and useful) for context isolation or delegating a
+  simple task to a faster agent — just launch them serially.
+- Batching independent tool calls (e.g. codemode with `Promise.allSettled`) is
+  also pointless for model requests; only parallelize local, non-model work (file
+  reads, shell commands).
+
+This applies only to ivy-hosted models; when running on remote/cloud models,
+parallel subagents are fine.
