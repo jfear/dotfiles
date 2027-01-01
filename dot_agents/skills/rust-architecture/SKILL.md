@@ -1,6 +1,7 @@
 ---
 name: rust-architecture
-description: Choose the architecture of a Rust tool: a consult table from tool shape (one-shot CLI, streaming pipeline, one core many faces, plugin host, ...) to 14 reference notes with compile-verified Rust shapes, real-repo citations and honest verdicts. Use when designing a new Rust project, workspace or module layout, or restructuring dependency direction.
+description: >-
+  Choose the architecture of a Rust tool: a consult table from tool shape (one-shot CLI, streaming pipeline, one core many faces, plugin host, ...) to 14 reference notes with compile-verified Rust shapes, real-repo citations and honest verdicts. Use when designing a new Rust project, workspace or module layout, or restructuring dependency direction.
 ---
 
 # rust-architecture
