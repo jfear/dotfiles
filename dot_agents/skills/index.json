@@ -3,21 +3,147 @@
   "entries": {
     "maintaining-repo-index": {
       "description": "Maintain and use index.json catalogs for local directory roots such as ~/Sources and ~/Projects: schema, checker script, and update workflow.",
-      "tags": ["index", "catalog", "projects", "sources", "hygiene"],
+      "tags": [
+        "index",
+        "catalog",
+        "projects",
+        "sources",
+        "hygiene"
+      ],
       "whenToUse": [
         "Looking up which repo or project fits a task",
         "Adding or refreshing index.json entries, or fixing checker findings"
       ],
-      "whereToLook": ["SKILL.md", "scripts/"]
+      "whereToLook": [
+        "SKILL.md",
+        "scripts/"
+      ]
+    },
+    "rust-architecture": {
+      "description": "Rust architecture selection: consult table from tool shape (one-shot CLI, streaming pipeline, plugin host, long-running service, ...), crate/workspace split rules, and 14 vendored architecture notes.",
+      "tags": [
+        "rust",
+        "architecture",
+        "crates",
+        "workspace",
+        "design"
+      ],
+      "whenToUse": [
+        "Choosing the crate/workspace layout for a new Rust tool",
+        "Revisiting dependency direction or layering in a Rust project"
+      ],
+      "whereToLook": [
+        "SKILL.md",
+        "references/architecture-moc.md"
+      ]
+    },
+    "rust-crates": {
+      "description": "Rust crate choices distilled from blessed.rs: community pick per job (clap, serde, tokio, observability, testing tooling), version/feature policy, and the owner's anyhow-vs-thiserror rule.",
+      "tags": [
+        "rust",
+        "crates",
+        "dependencies",
+        "blessed",
+        "cargo"
+      ],
+      "whenToUse": [
+        "Adding a dependency to a Rust project",
+        "Choosing the community-standard crate for a job"
+      ],
+      "whereToLook": [
+        "SKILL.md",
+        "references/taste.md"
+      ]
+    },
+    "rust-patterns": {
+      "description": "Design-pattern selection in Rust: skip-GoF-first meta-rule plus 36 notes (23 GoF-in-Rust, 13 Rust-native) each with the feature that eats it, builder thresholds, and contested-pattern guidance.",
+      "tags": [
+        "rust",
+        "patterns",
+        "gof",
+        "builder",
+        "design"
+      ],
+      "whenToUse": [
+        "Tempted to implement a named design pattern in Rust",
+        "Choosing between trait, generic, or enum dispatch shapes"
+      ],
+      "whereToLook": [
+        "SKILL.md",
+        "references/patterns-moc.md"
+      ]
+    },
+    "rust-review": {
+      "description": "Heavy Rust code review: toolchain gate (rustfmt, clippy pedantic, machete, audit), a 161-note compile-verified idiom corpus plus 42 gap-fill extras, escalation table to sibling skills, and a fixed BLOCK/SHOULD/NIT report format.",
+      "tags": [
+        "rust",
+        "review",
+        "clippy",
+        "corpus",
+        "idioms"
+      ],
+      "whenToUse": [
+        "Reviewing a Rust diff or branch before merge",
+        "Checking Rust code against idiom notes and lint policy"
+      ],
+      "whereToLook": [
+        "SKILL.md",
+        "references/idioms-moc.md",
+        "references/extras/README.md"
+      ]
+    },
+    "rust-taste": {
+      "description": "Decision gates for writing Rust with taste: four pre-write checks, the canonical one-screen personal-taste list, and a phase map routing to the other five rust-* skills.",
+      "tags": [
+        "rust",
+        "taste",
+        "idioms",
+        "code-quality",
+        "hub"
+      ],
+      "whenToUse": [
+        "About to write or refactor any Rust code",
+        "Deciding which rust-* skill covers the current phase"
+      ],
+      "whereToLook": [
+        "SKILL.md",
+        "scripts/"
+      ]
+    },
+    "rust-testing": {
+      "description": "Rust testing discipline: red/green TDD with anti-cheat check, integration-first layering, property tests, cargo-mutants, and coverage as diagnostic not target.",
+      "tags": [
+        "rust",
+        "testing",
+        "tdd",
+        "property-testing",
+        "mutation"
+      ],
+      "whenToUse": [
+        "Writing or structuring tests for Rust code",
+        "Judging test quality, coverage, or mutation score"
+      ],
+      "whereToLook": [
+        "SKILL.md",
+        "references/taste.md"
+      ]
     },
     "worktrunk": {
       "description": "Manage git worktrees with worktrunk (wt) instead of raw git worktree: non-interactive flags, command map, and safety guardrails.",
-      "tags": ["git", "worktree", "wt", "branches", "parallel-work"],
+      "tags": [
+        "git",
+        "worktree",
+        "wt",
+        "branches",
+        "parallel-work"
+      ],
       "whenToUse": [
         "Creating, listing, switching, or cleaning up git worktrees",
         "Running parallel agent branches or merging with wt merge"
       ],
-      "whereToLook": ["SKILL.md"]
+      "whereToLook": [
+        "SKILL.md"
+      ]
     }
   }
 }

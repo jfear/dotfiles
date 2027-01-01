@@ -51,7 +51,14 @@ chezmoi's source directory**: the untracked local
   `description` states *when* to use it; keep bodies short and actionable.
   Validate catalogs with
   `python3 ~/.agents/skills/maintaining-repo-index/scripts/index_check.py <root>`;
-  load skill edits via `/reload` or a fresh session.
+  load skill edits via `/reload` or a fresh session. The six `rust-*` skills
+  are one suite (rust-taste hub + rust-review/architecture/patterns/crates/
+  testing) and must install together — they cross-link via
+  `../rust-<sibling>/references/...`. The idiom/pattern/architecture corpora
+  under their `references/` are vendored from the owner's pkm vault; regenerate
+  with `dot_agents/skills/rust-taste/scripts/vendor_corpus.py` (verify with
+  `check_corpus.py`). The `rust-review/references/extras/` notes adapt
+  leonardomso/rust-skills (MIT) — see that directory's `LICENSE-notes.md`.
 - `dot_config/openspec/` — OpenSpec `agentic-workflow` schema and Markdown
   templates (also merged from `~/Projects/agent-skills`). Schema prose copied
   verbatim; `schema.yaml` carries a `# yamllint disable rule:line-length`

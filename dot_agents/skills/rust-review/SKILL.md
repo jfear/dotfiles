@@ -40,7 +40,11 @@ naming, unsafe, async, imports. Then open
 `references/idioms-moc.md` — its groups are named by the decision you are
 making — and read EVERY matching note under `references/idioms/` in full.
 Never cite a rule from its slug alone; obey the note's Use when / avoid when,
-not its title.
+not its title. Topics the idioms corpus never covered — async tasks and
+cancellation, channels, low-level concurrency, perf/memory habits, numeric
+correctness, serde wire formats, observability, unsafe deep-dives, rustdoc
+contracts, naming, lint policy, Cargo layout — are reviewed against
+`references/extras/` (its README indexes all notes).
 
 29 notes are marked contested and show both positions. If a contested note
 applies, name the position the surrounding codebase already follows, state
