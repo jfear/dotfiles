@@ -32,8 +32,9 @@ FORBIDDEN_REFS = (
 )
 
 # Edition-2024 syntax repairs for the vendored code blocks (upstream fix
-# belongs in the vault notes; delete an entry once the vault catches up —
-# postprocess() fails loudly when an expected passage is gone). The suite
+# belongs in the vault notes — tracked in https://github.com/jfear/pkm/issues/1;
+# delete an entry once the vault catches up — postprocess() fails loudly
+# when an expected passage is gone). The suite
 # mandates `edition = "2024"` (rust-crates), so every vendored block must
 # compile under it: bare `#[no_mangle]` and bare `extern` blocks became
 # hard errors, `unsafe fn` bodies are no longer implicit unsafe contexts,
