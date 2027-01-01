@@ -1,0 +1,25 @@
+# Personal workspace-layout policy
+
+The owner's architecture bar, applied on every rust-architecture decision.
+The reasoning lives in the cited notes; this file states the default only.
+
+- Workspace layout: split crates into logical compilation units — the crate
+  is the unit of reuse, compilation, and versioning, so focused crates give
+  fast parallel/incremental builds and dependency edges a reviewer can
+  actually read
+  (`../rust-review/references/idioms/prefer-small-single-purpose-crates.md`;
+  weigh its dependency-hell caveat before splitting shared types across
+  edges).
+- A new crate needs a stated reason: reuse by a second consumer, or a
+  dependency direction that must be compiler-enforced
+  (dependency-rule-family-compared.md) — "the brand is the report you file
+  afterwards" (dependency-rule-family-compared.md).
+- No architecture brand names in module or directory names without the
+  dependency rule behind them: `ports/`, `adapters/`, `domain/` folders no
+  crate edge or `cargo metadata` test defends are the vocabulary tax with
+  nothing bought (dependency-rule-family-compared §When NOT;
+  vertical-slice-in-rust's brand-at-honorary-grade evidence).
+- Core logic pure by default, I/O at the edge: FCIS is the default inside a
+  CLI tool; keep pure functions, skip the extra crate until the boundary
+  must be *enforced* — then a dependency-free `no_std` core crate, not a
+  diagram (fcis-in-rust).
