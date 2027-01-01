@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/event-sourcing-cqrs-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Event sourcing + CQRS in Rust — current state is a fold over an append-only log of past-tense enums: the best audit story money can buy and the most expensive way to update a row, and the CQRS half is a second, separately-priced decision
 
@@ -257,10 +257,9 @@ generic on the aggregate.
 - **You do not need the history.** If "what was the balance" is the only
   question and "how did we get here" never gets asked, an `UPDATE` with a row is
   cheaper in every dimension. The audit, time-travel, and re-projection are the
-  product; buy the log only when someone will query it. (This corpus's own
-  session-core design made the opposite trade deliberately: ephemeral events,
-  coherence by re-snapshot — `snapshot-attach-not-event-replay`, applied not
-  re-litigated in `session-core-rust-architecture`.)
+  product; buy the log only when someone will query it. (A single-writer
+  session core can make the opposite trade deliberately: ephemeral events,
+  coherence by re-snapshot when snapshots, not logs, carry truth.)
 - **Replay is a bill you pay twice.** Unbounded event logs make loads slow, so
   you add snapshots — and now two representations of truth must agree, which is
   exactly the `SourceOfTruth` trichotomy the crate encodes; snapshot cadence,
@@ -302,10 +301,9 @@ generic on the aggregate.
   re-snapshot on gap, and the honesty rule that a core must refuse replay it
   cannot serve; the framework's `Snapshot(n)` source is the same retreat,
   server-side.
-- applies-to **session-core**: the settled design is CQRS-shaped on the
-  command/query axis (commands in, revisioned state out) and pointedly *not*
-  event-sourced — applying the settled verdict, not re-litigating it
-  (`session-core-rust-architecture`).
+- applies-to **command/query daemons**: a command-in / revisioned-state-out
+  design is CQRS-shaped on the command/query axis and pointedly *not*
+  event-sourced when audit/replay is not required.
 - vs. **event-sourcing-as-integration**: CQRS bliki's other coupling is services
   talking via *Event Collaboration* — logs that cross process boundaries; this
   note stays inside one log, and the cross-boundary case is closer to the plugin
@@ -313,10 +311,6 @@ generic on the aggregate.
 
 ## Related
 
-- `session-core-rust-architecture` — the settled sibling that chose ephemeral
-  events on purpose
-- `snapshot-attach-not-event-replay` — epoch + revision: the coherence
-  protocol when you *don't* keep the log
 - [fcis-in-rust](fcis-in-rust.md) — handle/apply is decide/do with a commit step
 - [command-in-rust](../../../rust-patterns/references/patterns/command-in-rust.md) — the command enum on the write side
 - [dependency-rule-family-compared](dependency-rule-family-compared.md) — where a log-backed domain sits among the

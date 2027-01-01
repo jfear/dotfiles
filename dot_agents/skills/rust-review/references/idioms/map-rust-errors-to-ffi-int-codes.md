@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/map-rust-errors-to-ffi-int-codes.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Map Rust error enums to C integer codes, with a description accessor at the boundary
 

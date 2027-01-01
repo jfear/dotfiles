@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/modules-as-interfaces-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Modules as interfaces in Rust — visibility is the interface: private modules hide the structure, `pub use` re-exports a flat vocabulary, and the dependency arrows point one way, data flowing down
 

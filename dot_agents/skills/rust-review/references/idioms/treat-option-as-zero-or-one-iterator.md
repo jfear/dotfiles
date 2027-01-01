@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/treat-option-as-zero-or-one-iterator.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Use `Option` as a 0-or-1 iterator for `extend`/`chain` glue; prefer `if let` and `iter::once` elsewhere
 

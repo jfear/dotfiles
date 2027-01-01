@@ -52,7 +52,7 @@ which position your finding takes, and why the diff's context picks it. A rule
 you expected but cannot find: check `references/dropped-rules.md` — each row
 records why the rule was cut. A row marked **reopened** has a replacement note
 in `references/extras/` (currently `doc-section-headings-panics-errors` →
-`extras/rustdoc-error-panic-safety-sections.md`); otherwise the cut is settled
+`references/extras/rustdoc-error-panic-safety-sections.md`); otherwise the cut is settled
 and do not invent the rule.
 
 ### 3. Escalate beyond idioms

@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/actor-single-writer-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Actor / single writer — Rust already hands you exclusive access for free; the actor crates sell the mailbox, the lifecycle, and the supervision, and they earn it when state needs a schedule, not just an owner
 
@@ -18,9 +18,9 @@ Carl Hewitt, Bishop and Steiger named the actor model (IJCAI 1973): computation
 as a society of *actors*, each reacting to a received message by making local
 decisions, creating actors, sending messages — no shared memory, addressing only
 by message send.[^1] Erlang industrialized the practical subset. "Single writer"
-is the engineering phrasing the vault uses for the same invariant: exactly one
+is the engineering phrasing for the same invariant: exactly one
 execution context mutates each piece of state, everyone else queues behind its
-mailbox — the principle the `session-core-rust-architecture` design is built
+mailbox — the principle a single-writer session core is built
 on ("the core never waits on a client and never waits on a child").
 
 ```text
@@ -148,8 +148,8 @@ for exactly which pieces live where.
   - `src/actor/actor_ref.rs:853,899` — `ask` (request with reply) and `tell`
     (fire-and-forget) return request *values* clients can compose with timeouts
     — request-as-value, the Command shape again.[^3]
-- Cross-corpus: the `session-core-rust-architecture` is this design at process
-  scale — one core task owns all session state, clients are equal peers whose
+- At process scale this design is a session core: one core task owns all
+  session state, clients are equal peers whose
   commands queue, and outbound fan-out goes through per-connection queues so the
   single writer never stalls on a slow reader.
 
@@ -194,12 +194,8 @@ for exactly which pieces live where.
 
 ## Related
 
-- `session-core-rust-architecture` — the settled worked instance: commands in,
-  revisioned state out
 - [command-in-rust](../../../rust-patterns/references/patterns/command-in-rust.md) — ask/tell requests are Commands: action-as-value with
   deferred execution
-- `per-connection-queue-backpressure` — the writer-side rule that keeps a
-  single writer from stalling on slow readers
 - [pipes-and-filters-in-rust](pipes-and-filters-in-rust.md) — the stateless, anonymous sibling topology
 - [software-architecture-moc](../architecture-moc.md) — consult table entry for shared mutable state
   with concurrent clients

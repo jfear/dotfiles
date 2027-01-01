@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/rebind-to-control-closure-capture.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Rebind in a nested scope to choose how a closure captures each variable
 

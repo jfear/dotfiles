@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/layered-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Layered architecture in Rust — the shape you fall into by default: cargo makes a layer real the day it becomes a crate edge, and the stacks worth studying invert at the bottom
 

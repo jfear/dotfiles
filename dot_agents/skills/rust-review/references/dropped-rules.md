@@ -3,7 +3,7 @@
 The rust-idioms Wave A scan considered these 73 concepts and cut them
 with the recorded reason. Cite a line here to close a review debate: the
 rule is not missing, it was rejected — treat it as settled unless new evidence
-is written up. Rows marked **reopened** have a replacement note in `../extras/`.
+is written up. Rows marked **reopened** have a replacement note in `extras/`.
 - **prefer-composition-over-inheritance** — generic glossary entry; Rust renderings are reserve-deref-for-smart-pointers and share-behavior-via-traits-not-struct-hierarchies
 - **hide-doc-example-boilerplate-in-helper-fn** — rustdoc minutiae; its own downside (assertions silently untested)
 - **split-serialization-layers-optics** — expository theory; the file itself says rarely used in Rust
@@ -67,7 +67,7 @@ is written up. Rows marked **reopened** have a replacement note in `../extras/`.
 - **mark-fns-const-where-possible** — ergonomics bonus, no correctness risk when forgotten
 - **commit-cargo-lock-policy** — build/infra choice, not a code idiom
 - **run-clippy-rustfmt-regularly** — tooling workflow; enforcement lives outside source
-- **doc-section-headings-panics-errors** — doc minutiae; same basis as cut doc-comment-form-items — **reopened** by `../extras/rustdoc-error-panic-safety-sections.md`: `missing_errors_doc`/`missing_panics_doc` made the headings toolchain-checkable.
+- **doc-section-headings-panics-errors** — doc minutiae; same basis as cut doc-comment-form-items — **reopened** by `extras/rustdoc-error-panic-safety-sections.md`: `missing_errors_doc`/`missing_panics_doc` made the headings toolchain-checkable.
 - **implement-iterator-marker-traits** — `DoubleEnded`/`ExactSize`/`Fused` are extras atop implement-iterator-trio-for-collections' core obligation
 - **thread-scope-borrowed-parallelism** — concurrency idiom outside the eight extraction sources' scope
 - **drop-order-underscore-pitfall** — `let _` vs `_x` vs `.drop()` timing is language trivia

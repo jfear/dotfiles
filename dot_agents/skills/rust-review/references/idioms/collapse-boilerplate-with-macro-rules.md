@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/collapse-boilerplate-with-macro-rules.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Reach for `macro_rules!` only after functions and traits fail to remove the repetition
 

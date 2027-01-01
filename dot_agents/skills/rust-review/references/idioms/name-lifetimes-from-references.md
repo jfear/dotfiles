@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/name-lifetimes-from-references.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Name lifetimes after the reference's role (`'db`, `'ctx`), not `'a`
 

@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/observer-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Observer in Rust — alive as the event bus: subscribers are function values in an event-keyed map, and `Weak` handles replace the detach discipline
 

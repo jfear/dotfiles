@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/domain-error-enum-per-crate.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Define one domain error enum per crate, not scattered ad-hoc errors
 

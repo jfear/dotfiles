@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/sans-io-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Sans-I/O in Rust — no syscalls and no clock reads inside the machine: bytes and instants go in, effects come out as values for a driver you write; every serious Rust transport library is built this way, and your CLI isn't
 
@@ -271,9 +271,6 @@ being excluded is sockets and time rather than all effects.
   transition ever re-inspects what the boundary already proved
   ([parse-dont-validate-in-rust](../../../rust-patterns/references/patterns/parse-dont-validate-in-rust.md)); str0m's `Result<_, RtcError>` and the ping
   core's typed `Error` enum are the shape.[^5] [^6]
-- applies-to **session-core**: a command-in / revisioned-state-out core is
-  driven exactly this way — the settled design applies, not re-litigated
-  (`session-core-rust-architecture`).
 
 ## Related
 
@@ -282,7 +279,6 @@ being excluded is sockets and time rather than all effects.
 - [fcis-in-rust](fcis-in-rust.md) — the push-shaped sibling; same wall, different door
 - [actor-single-writer-in-rust](actor-single-writer-in-rust.md) — same single owner, mailbox included
 - [command-in-rust](../../../rust-patterns/references/patterns/command-in-rust.md) — effects-as-values is the machine's return policy
-- `session-core-rust-architecture` — a driven core as settled product design
 
 ## References
 

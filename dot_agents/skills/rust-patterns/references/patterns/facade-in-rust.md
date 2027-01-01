@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/facade-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Facade in Rust — mostly eaten by the language: modules and crates are the facade; a facade object stays only when the orchestration has state
 
@@ -195,7 +195,7 @@ fn main() {
     `ch6/correct-calculator/src/facade.rs`: `CalculatorFacade` owning parser,
     variables, scientific ops, history, and config behind one `evaluate`; the
     chapter's "modules and crates as facades" section (chapter number from the
-    edition's table of contents, recorded in `rust-design-patterns-ledger`).
+    edition's table of contents).
     Repo (MIT), ideas adapted with attribution:
     <https://github.com/PacktPublishing/Design-Patterns-and-Best-Practices-in-Rust>.
 

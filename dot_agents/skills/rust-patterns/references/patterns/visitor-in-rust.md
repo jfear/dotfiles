@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/visitor-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Visitor in Rust — `match` beats it for every type set you own; the visitor earns its keep on open or foreign node sets, which is why serde's data model is the pattern's most-used implementation *(contested)*
 

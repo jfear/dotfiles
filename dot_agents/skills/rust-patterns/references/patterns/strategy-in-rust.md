@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/strategy-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Strategy in Rust — the most alive of the GoF patterns and the least in need of naming: the strategy is a generic bound, a stored `fn`, or a closure, never a class hierarchy *(contested)*
 

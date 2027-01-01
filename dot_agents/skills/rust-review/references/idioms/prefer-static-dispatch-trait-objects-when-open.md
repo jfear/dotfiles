@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/prefer-static-dispatch-trait-objects-when-open.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Prefer static dispatch; take `Box<dyn Trait>` only when the set is open
 

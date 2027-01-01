@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/hide-return-representation-behind-newtype-or-impl-trait.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Hide the return representation behind a newtype or `impl Trait`
 

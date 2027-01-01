@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/pipes-and-filters-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Pipes and filters — the stages are easy, the pipes are the whole design: iterator chains make the pull version free, and once stages become threads the only decisions left are where the queue sits and what happens when it fills
 

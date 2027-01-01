@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/iterator-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Iterator in Rust — not a pattern to port but a language trait: implement `Iterator` with `next` alone and the whole adapter stack arrives free
 

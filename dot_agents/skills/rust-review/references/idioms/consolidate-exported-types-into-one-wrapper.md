@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/consolidate-exported-types-into-one-wrapper.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Fold related exported types into one opaque wrapper to erase cross-type lifetime risk
 

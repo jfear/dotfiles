@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/keep-published-types-send-sync.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Keep published types `Send` + `Sync`; assert raw-pointer wrappers, bound shared-dispatch traits
 

@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/state-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # State in Rust — a finite-state machine is data: enum plus `match` for closed state sets, `Box<dyn State>` only for open ones, typestate when transitions must not compile *(contested)*
 

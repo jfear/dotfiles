@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/convert-foreign-errors-early.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Convert foreign-crate errors into the crate-local `Error` at the first boundary
 

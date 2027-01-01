@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/avoid-downcasting-trait-objects.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Add the behavior to the trait instead of downcasting `&dyn Any` to concrete types
 

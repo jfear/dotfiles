@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/move-closures-when-capturing-ownership.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Use `move` closures when the closure must outlive or consume the captured value
 

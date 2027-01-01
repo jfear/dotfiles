@@ -30,7 +30,7 @@ note in full — each says when *not* to use it and which neighbor fits better.
 | Many independent features, shared conventions | `vertical-slice-in-rust.md` |
 | One core, several faces (CLI + GUI + agent) | `core-plus-thin-clients-in-rust.md` |
 | Shared mutable state, concurrent clients | `actor-single-writer-in-rust.md` |
-| GUI app in Rust | `elm-architecture-in-rust.md` (TEA = state discipline; the egui/iced/Slint render-plane decision is the vault note `rust-gui-framework-tradeoffs` — not vendored here) |
+| GUI app in Rust | `elm-architecture-in-rust.md` (TEA = state discipline; the egui/iced/Slint render-plane decision is out of scope here — pick the GUI framework separately) |
 | Classic n-tier service (web + DB) | `layered-in-rust.md`, then `clean-architecture-in-rust.md` / `onion-in-rust.md` via rule 4 |
 | Network transport library | `sans-io-in-rust.md` |
 | Event store with replay/audit requirements | `event-sourcing-cqrs-in-rust.md` |

@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/extension-trait-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Extension traits in Rust — the legal way to give types you don't own new methods: your trait, their type, imported on demand; name it `FooExt`, and remember an inherent method added upstream will silently outrank yours
 

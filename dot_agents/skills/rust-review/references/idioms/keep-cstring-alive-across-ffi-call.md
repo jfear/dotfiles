@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/keep-cstring-alive-across-ffi-call.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Bind the `CString` to a variable outliving the FFI call; pass `Vec<u8>` when C may write
 

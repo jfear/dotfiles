@@ -1,16 +1,14 @@
 <!-- Vendored from the pkm vault: notes/rust-design-patterns-moc.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # MOC: Rust design patterns — Map of Content
 
-> TL;DR: detailed human-readable reference notes built by the
-> `rust-design-patterns` project — 23 Gang of Four (GoF) patterns (their OOP
-> origin: intent, motivation, ASCII structure, consequences) and 13 Rust-native
-> techniques, each with its Rust rendering and a cited verdict. All seven
-> writing waves are complete (closed 2026-12-31); the frozen record of every
-> row: `rust-design-patterns-ledger`.
+> TL;DR: detailed human-readable reference notes — 23 Gang of Four (GoF)
+> patterns (their OOP origin: intent, motivation, ASCII structure,
+> consequences) and 13 Rust-native techniques, each with its Rust rendering and
+> a cited verdict.
 
-Every note follows `rust-design-patterns-recipe`:
+Every note follows the corpus schema:
 `## The pattern (OOP origin)` first — intent, motivation, structure,
 consequences — then `## The Rust rendering` with compile-verified snippets, then
 when the pattern earns its keep and when the language ate it. The 13 Rust-native
@@ -21,7 +19,7 @@ those atomics and never restate them. The meta-verdict behind every note — che
 whether the language already covers the scaffold — is
 [skip-gof-patterns-rust-features-cover](../../rust-review/references/idioms/skip-gof-patterns-rust-features-cover.md).
 
-## Creational (wave 1 — written)
+## Creational
 
 - [abstract-factory-in-rust](patterns/abstract-factory-in-rust.md) — product families as one trait with associated
   types; mixing families fails to compile, `dyn` only for runtime families
@@ -35,7 +33,7 @@ whether the language already covers the scaffold — is
 - [singleton-in-rust](patterns/singleton-in-rust.md) — repudiated as architecture, exact as mechanism: inject
   the value, `OnceLock` as last resort *(contested; note shows both positions)*
 
-## Structural (wave 2 — written)
+## Structural
 
 - [adapter-in-rust](patterns/adapter-in-rust.md) — alive and nearly trivial: own the foreign value,
   implement your trait over it; coherence (the local-trait rule) eats the
@@ -55,7 +53,7 @@ whether the language already covers the scaffold — is
   delegate; std ate the virtual proxy (`LazyLock`) and the protection proxy
   (lock guards)
 
-## Behavioral (wave 3 — written)
+## Behavioral
 
 - [chain-of-responsibility-in-rust](patterns/chain-of-responsibility-in-rust.md) — a live shape only where dispatch order
   is data; fixed pipelines want plain sequencing *(contested; note shows both
@@ -87,7 +85,7 @@ whether the language already covers the scaffold — is
   serde's data model own the open/foreign sets *(contested; note shows both
   positions)*
 
-## Rust-native: type system (wave 5 — written)
+## Rust-native: type system
 
 - [typestate-in-rust](patterns/typestate-in-rust.md) — the protocol held by zero-sized type (ZST) markers and
   consuming transitions: out-of-protocol calls fail to compile, not at runtime
@@ -101,7 +99,7 @@ whether the language already covers the scaffold — is
   implementation set: semver headroom for traits users call and bound on, never
   implement
 
-## Rust-native: runtime & state (wave 6 — written)
+## Rust-native: runtime & state
 
 - [raii-guard-in-rust](patterns/raii-guard-in-rust.md) — the language is already the pattern: `Drop` releases
   at scope end, and the guard type makes use-after-release a compile error;
@@ -116,7 +114,7 @@ whether the language already covers the scaffold — is
   one ascription buys the vtable (dispatch table), no heap; erase-vs-generic is
   the contested seam *(contested; note shows both positions)*
 
-## Rust-native: composition & modules (wave 7 — written)
+## Rust-native: composition & modules
 
 - [pipeline-composition-in-rust](patterns/pipeline-composition-in-rust.md) — the pipeline is an iterator chain, not a
   framework: lazy combinators fuse stages, boxed stages only when order is
@@ -135,9 +133,6 @@ whether the language already covers the scaffold — is
 
 ## Related
 
-- `rust-design-patterns` — the project these notes serve
-- `rust-design-patterns-ledger` — the backlog; status of every row
-- `rust-design-patterns-recipe` — the contract each note's shape follows
 - [rust-idioms-moc](../../rust-review/references/idioms-moc.md) — the sibling corpus: atomic write-time rules, the agent
   layer these exposition notes link to
 - [software-architecture-moc](../../rust-architecture/references/architecture-moc.md) — the corpus one level up: these notes render

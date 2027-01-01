@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/core-plus-thin-clients-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Core with thin clients — not a peer architecture but the topology the others live inside; the one real Rust decision is whether the core's face is a library API or a versioned protocol
 
@@ -37,11 +37,10 @@ boundary.[^3]
    └──────────────────────────────────────────────────────┘
 ```
 
-The vault already settled the internal design of the hard instance of this
-topology — a session core serving GUI/CLI/agent clients as equal peers: **single
-writer, commands in / revisioned state out, the core never waits on a client** —
-see `session-core-rust-architecture`. This note applies that result and maps
-where the shape shows up; it does not re-litigate it.
+For the hard instance of this topology — a session core serving GUI/CLI/agent
+clients as equal peers — the default internal design is **single writer,
+commands in / revisioned state out, the core never waits on a client**. This
+note maps where the shape shows up; it does not re-litigate it.
 
 ## The dependency rule
 
@@ -56,9 +55,8 @@ client and exposes no client types. Enforcement comes in two grades, and this
 - **Out-of-process (protocol).** The core runs as a server speaking a versioned
   wire protocol; enforcement is physics — a client *cannot* reach the state even
   if it wants to — and you get crash isolation and cross-language clients. You
-  pay: transport, framing, versioning, reconnection/attach semantics
-  (`daemon-attach-or-start-handshake`), and pushed-event wakeups for UIs
-  (`rust-gui-framework-tradeoffs`).
+  pay: transport, framing, versioning, reconnection/attach semantics, and
+  pushed-event wakeups for UIs.
 
 A client is "thin" iff it holds no business decisions and no authoritative
 state; the moment a client caches *rules* (not rendering), the topology has
@@ -209,8 +207,7 @@ mechanism of a state-owning core (one task, messages in) see
   ([fcis-in-rust](fcis-in-rust.md)), the single-writer actor mechanism
   ([actor-single-writer-in-rust](actor-single-writer-in-rust.md)), pipes for dataflow
   ([pipes-and-filters-in-rust](pipes-and-filters-in-rust.md)); the client face for GUIs meets TEA
-  ([elm-architecture-in-rust](elm-architecture-in-rust.md)) and the framework choice
-  (`rust-gui-framework-tradeoffs`).
+  ([elm-architecture-in-rust](elm-architecture-in-rust.md)).
 - vs. **plugin/microkernel**: there the outer pieces *extend* the core and are
   discovered at runtime; here they *face* it and are known at build
   ([plugin-microkernel-in-rust](plugin-microkernel-in-rust.md)).
@@ -220,10 +217,6 @@ mechanism of a state-owning core (one task, messages in) see
 
 ## Related
 
-- `session-core-rust-architecture` — the settled internal design this topology
-  wraps (single writer, commands in / revisioned state out)
-- `daemon-attach-or-start-handshake` — the price ticket of the protocol grade
-- `rust-gui-framework-tradeoffs` — how pushed events wake a client UI
 - [actor-single-writer-in-rust](actor-single-writer-in-rust.md) — the mechanism enforcing "one writer"
 - [plugin-microkernel-in-rust](plugin-microkernel-in-rust.md) — extension vs. facing
 

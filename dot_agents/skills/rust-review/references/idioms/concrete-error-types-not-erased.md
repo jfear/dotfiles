@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/concrete-error-types-not-erased.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Use concrete error types in libraries; reserve `Box<dyn Error + Send + Sync + 'static>` for binaries and trait-object returns
 

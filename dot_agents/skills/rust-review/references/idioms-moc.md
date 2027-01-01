@@ -1,17 +1,14 @@
 <!-- Vendored from the pkm vault: notes/rust-idioms-moc.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # MOC: Rust idioms — Map of Content
 
-> TL;DR: atomic, compile-verified Rust idiom notes built by the `rust-idioms`
-> project; one link per written note, grouped by the decision you are making,
-> not by the wave that produced it.
+> TL;DR: atomic, compile-verified Rust idiom notes; one link per written note,
+> grouped by the decision you are making.
 
-Every note here follows `rust-idioms-recipe`: an imperative rule, a
-`Use when / avoid when` payload, and a good/bad example pair verified against a
-stable toolchain. All five writing waves are complete: every kept row of
-`rust-idioms-ledger` is a note here (the 73 cut rows stay recorded there with
-their reasons).
+Every note has an imperative rule, a `Use when / avoid when` payload, and a
+good/bad example pair verified against a stable toolchain. The 73 cut
+concepts are recorded in [dropped-rules.md](dropped-rules.md).
 
 ## Propagating errors
 
@@ -456,10 +453,6 @@ C.
 
 ## Related
 
-- `rust-idioms` — the project these notes serve
-- `rust-idioms-ledger` — the backlog; status of every row, kept or cut
-- `rust-idioms-recipe` — the contract each note's shape and verification
-  follow
 - [software-architecture-moc](../../rust-architecture/references/architecture-moc.md) — the corpus one level up: these rules assume an
   application structure; that MOC picks it (dependency arrows, side-effect
   boundaries, topologies), one note per architecture

@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/share-behavior-via-traits-not-struct-hierarchies.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Share behavior across structs with trait impls, not emulated type hierarchies
 

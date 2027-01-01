@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/raii-guard-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # RAII guard in Rust — the language is already the pattern: `Drop` makes cleanup-at-scope-end the default, and the guard type adds what destructors alone never gave — compile-proof that the resource is unreachable once released
 

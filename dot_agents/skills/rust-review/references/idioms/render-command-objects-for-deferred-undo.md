@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/render-command-objects-for-deferred-undo.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Encapsulate deferred, undoable actions as command objects taking context in `execute`
 

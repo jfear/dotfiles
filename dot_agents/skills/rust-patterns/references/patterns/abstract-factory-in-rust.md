@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/abstract-factory-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Abstract Factory in Rust — nearly intact: associated types make the product family a compile-time guarantee
 

@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/elm-architecture-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Elm architecture (TEA) — a state discipline, not a framework: one model, one update funnel, effects as values; the strict Rust port enforces it at a crate boundary, the loose one keeps the vocabulary and shards the model
 
@@ -124,9 +124,8 @@ Why Rust takes this shape: the `Msg` enum makes the event set closed and the
 the same no-catch-all discipline the FCIS rejection tables use. And `view`
 returning *data* (`String` here, `ViewModel` in Crux) rather than drawing is
 what lets the same core run on a terminal, a phone, and a browser — the
-rendering decision is pushed out of the state machine entirely
-(`rust-gui-framework-tradeoffs`: TEA is the state discipline; the framework
-matrix is the render plane).
+rendering decision is pushed out of the state machine entirely: TEA is the
+state discipline, and the framework matrix is the render plane.
 
 ## Where it shows up
 
@@ -166,13 +165,12 @@ matrix is the render plane).
 
 - **High-frequency data rendering.** Re-deriving a `ViewModel` from one model
   for every keystroke is fine; doing it for 60 Hz, thousands of plotted objects
-  is the wrong cost model — that is a render-plane problem
-  (`rust-gui-framework-tradeoffs` audits egui/iced/Slint on exactly this axis,
-  and ranks egui first for data-visualization clients).
+  is the wrong cost model — that is a render-plane problem; choose the GUI
+  framework for rendering throughput, not for its state model.
 - **UI as client of a daemon.** When the authoritative state lives in a session
   core, a client-side single Model is a *cache*, and TEA's rule "all state in
   one value" quietly re-states where truth lives in the wrong process
-  (`session-core-rust-architecture`, [core-plus-thin-clients-in-rust](core-plus-thin-clients-in-rust.md)).
+  ([core-plus-thin-clients-in-rust](core-plus-thin-clients-in-rust.md)).
 - **The program is effects.** CLIs and batch pipelines get `Cmd` plumbing around
   work that wants to happen now; plain FCIS or iterator composition is the
   lighter answer ([fcis-in-rust](fcis-in-rust.md), [pipeline-composition-in-rust](../../../rust-patterns/references/patterns/pipeline-composition-in-rust.md)).
@@ -204,8 +202,6 @@ matrix is the render plane).
 
 ## Related
 
-- `rust-gui-framework-tradeoffs` — TEA is the state discipline; that note is
-  the render-plane decision
 - [fcis-in-rust](fcis-in-rust.md) — `update`/`Cmd` is the decide/do split with fixed points
 - [command-in-rust](../../../rust-patterns/references/patterns/command-in-rust.md) — `Cmd`/`Command` is the Command pattern as effect values
 - [actor-single-writer-in-rust](actor-single-writer-in-rust.md) — the sibling single-writer discipline, with

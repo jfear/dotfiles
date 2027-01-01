@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/collect-first-error.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Collect an iterator of `Result`s to yield the first error, not a hand-rolled loop
 

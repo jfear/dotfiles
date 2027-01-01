@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/template-method-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Template Method in Rust — alive as the default trait method: the skeleton is a default method calling required steps; but Rust has no super-call, so composition-first designs often win *(contested)*
 

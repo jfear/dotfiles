@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/dependency-rule-family-compared.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Dependency-rule family compared — Layered, Onion, Clean, Hexagonal are one argument in four vocabularies, and the only difference a compiler can see is which boundaries are crate edges
 

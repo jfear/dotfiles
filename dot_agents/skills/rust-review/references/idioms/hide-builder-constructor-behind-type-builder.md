@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/hide-builder-constructor-behind-type-builder.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Expose construction as `MyType::builder()`, not a public `MyTypeBuilder::new()`
 

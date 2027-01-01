@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/hexagonal-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Hexagonal architecture (ports and adapters) — the diagram Rust was always drawing: traits are the ports and the crate edge is the dependency arrow — worth its ceremony only when a second driver or adapter is real
 

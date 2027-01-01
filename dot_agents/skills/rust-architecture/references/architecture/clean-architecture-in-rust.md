@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/clean-architecture-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Clean architecture in Rust — one rule and no container: traits are the boundaries, constructors are the injection, and the bill arrives as a trait-per-use-case tax
 

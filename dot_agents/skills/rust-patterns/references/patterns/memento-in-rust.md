@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/memento-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Memento in Rust — the snapshot is a value: `Clone` eats the object form and serde eats persistence; the class-shaped Memento survives only where the restorable past must stay opaque *(contested)*
 

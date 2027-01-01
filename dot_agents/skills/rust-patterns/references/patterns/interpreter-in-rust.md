@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/interpreter-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Interpreter in Rust — alive as a problem, dead as a scaffold: a recursive enum plus one `eval` match is the idiomatic rendering, while class-per-grammar-rule vanishes and the parse half becomes plain functions *(contested)*
 

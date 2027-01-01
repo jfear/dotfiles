@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/benchmark-data-structure-choices.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Benchmark data-structure and API choices at real sizes instead of guessing
 

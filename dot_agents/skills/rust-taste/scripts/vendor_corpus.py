@@ -31,6 +31,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from vendor_cleanup import postprocess
+
 SKILLS = Path(__file__).resolve().parents[2]  # .../rust-taste/scripts -> skills root
 DEFAULT_VAULT = Path.home() / "Projects" / "pkm"
 
@@ -231,11 +233,12 @@ def main() -> None:
         text = src.read_text(encoding="utf-8")
         body = strip_frontmatter(text)
         body = rewrite_wikilinks(body, out_path, slug_to_dir, moc_outputs)
+        body = postprocess(body, slug)
         header = (
             f"<!-- Vendored from the pkm vault: notes/{slug}.md "
             f"(vault {stamp}). Regenerate with\n"
-            f"     rust-taste/scripts/vendor_corpus.py — edit the vault note, "
-            f"never this copy. -->\n\n"
+            f"     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault "
+            f"note, never this copy. -->\n\n"
         )
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(header + body, encoding="utf-8")
@@ -248,11 +251,16 @@ def main() -> None:
         f"<!-- Vendored from the pkm vault: {LEDGERS['idioms']} cut rows "
         f"(vault {stamp}). -->\n",
         "# Idiom rules that were seen and deliberately dropped\n",
-        "The rust-idioms Wave A scan considered these 73 concepts and cut them\n",
-        "with the recorded reason. Cite a line here to close a review debate:\n",
-        "the rule is not missing, it was rejected — re-litigate in the vault.\n",
+        f"The rust-idioms Wave A scan considered these {len(cuts)} concepts and cut them\n",
+        "with the recorded reason. Cite a line here to close a review debate: the\n",
+        "rule is not missing, it was rejected — treat it as settled unless new evidence\n",
+        "is written up. Rows marked **reopened** have a replacement note in `extras/`.\n",
     ]
-    lines += [f"- **{c}** — {r}\n" for c, r in cuts]
+    for c, r in cuts:
+        if c == "doc-section-headings-panics-errors":
+            r += (" — **reopened** by `extras/rustdoc-error-panic-safety-sections.md`: "
+                  "`missing_errors_doc`/`missing_panics_doc` made the headings toolchain-checkable.")
+        lines.append(f"- **{c}** — {r}\n")
     dropped.write_text("".join(lines), encoding="utf-8")
 
     # manifests for audit

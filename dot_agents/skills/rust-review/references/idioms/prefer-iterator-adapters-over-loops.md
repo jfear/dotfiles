@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/prefer-iterator-adapters-over-loops.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Express transforms with iterator adapters, not manual loops — but fall back to control flow when combinators strain
 

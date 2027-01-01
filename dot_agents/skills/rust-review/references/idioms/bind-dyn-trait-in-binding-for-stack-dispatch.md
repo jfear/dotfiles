@@ -1,5 +1,5 @@
 <!-- Vendored from the pkm vault: notes/bind-dyn-trait-in-binding-for-stack-dispatch.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
 
 # Ascribe `&mut dyn Trait` in the binding to get dynamic dispatch without heap allocation
 
