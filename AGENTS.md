@@ -57,7 +57,9 @@ chezmoi's source directory**: the untracked local
   `../rust-<sibling>/references/...`. The idiom/pattern/architecture corpora
   under their `references/` are vendored from the owner's pkm vault; regenerate
   with `dot_agents/skills/rust-taste/scripts/vendor_corpus.py` (verify with
-  `check_corpus.py`). The `rust-review/references/extras/` notes adapt
+  `check_corpus.py` and, for front doors/cross-skill links/frontmatter/index
+  metadata, `check_skills.py`; the scripts are maintenance-only and never run
+  by consuming agents). The `rust-review/references/extras/` notes adapt
   leonardomso/rust-skills (MIT) — see that directory's `LICENSE-notes.md`.
 - `dot_config/openspec/` — OpenSpec `agentic-workflow` schema and Markdown
   templates (also merged from `~/Projects/agent-skills`). Schema prose copied
