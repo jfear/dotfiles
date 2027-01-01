@@ -5,7 +5,9 @@ The reasoning lives in the cited notes; this file states the default only.
 Architecture notes resolve under `architecture/`; idiom notes cited here use
 their repo-relative path.
 
-- Workspace layout: split crates into logical compilation units — the crate
+- Workspace layout: split crates into logical compilation units when the
+  project has multiple concerns (a one-shot tool stays plain modules — see the
+  YAGNI step in `../SKILL.md`) — the crate
   is the unit of reuse, compilation, and versioning, so focused crates give
   fast parallel/incremental builds and dependency edges a reviewer can
   actually read

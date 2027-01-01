@@ -38,7 +38,7 @@
       ]
     },
     "rust-crates": {
-      "description": "Rust crate choices distilled from blessed.rs: community pick per job (clap, serde, tokio, observability, testing tooling), version/feature policy, and the owner's anyhow-vs-thiserror rule.",
+      "description": "Rust crate choices distilled from blessed.rs: community pick per job by category (CLI, errors, serialization, async/networking, databases, observability, terminal output, testing tooling) with alternatives, the owner's anyhow-vs-thiserror split, workspace layout, and dependency hygiene with cargo-audit, cargo-machete and cargo-deny.",
       "tags": [
         "rust",
         "crates",
@@ -48,7 +48,8 @@
       ],
       "whenToUse": [
         "Adding a dependency to a Rust project",
-        "Choosing the community-standard crate for a job"
+        "Choosing the community-standard crate for a common job",
+        "Reviewing Cargo.toml workspace layout or dependency hygiene"
       ],
       "whereToLook": [
         "SKILL.md",
@@ -106,22 +107,21 @@
         "Deciding which rust-* skill covers the current phase"
       ],
       "whereToLook": [
-        "SKILL.md",
-        "scripts/"
+        "SKILL.md"
       ]
     },
     "rust-testing": {
-      "description": "Rust testing discipline: red/green TDD with anti-cheat check, integration-first layering, property tests, cargo-mutants, and coverage as diagnostic not target.",
+      "description": "Rust testing discipline: red/green TDD with anti-cheat check, integration/e2e-first layering, test only our own functionality, variant-level error assertions, deterministic async tests, and cargo-mutants mutation testing on core domain logic.",
       "tags": [
         "rust",
         "testing",
         "tdd",
-        "property-testing",
+        "integration-tests",
         "mutation"
       ],
       "whenToUse": [
         "Writing or structuring tests for Rust code",
-        "Judging test quality, coverage, or mutation score"
+        "Judging test quality or mutation coverage of core domain logic"
       ],
       "whereToLook": [
         "SKILL.md",

@@ -48,9 +48,10 @@ Deep: `../rust-patterns/SKILL.md`
 ## Gate 3 — idiom: at the keyboard, when a decision is nontrivial
 
 Triggers: error types, borrow-checker fights, builder vs Option-params,
-dyn vs generic, newtype design. Scan
-`../rust-review/references/idioms-moc.md` — its 161 notes are grouped by
-the decision you are making — and read every matched note in full. Never
+dyn vs generic, newtype design. Search
+`../rust-review/references/idioms-moc.md` for the matching `##` decision group
+(do not load the whole 470-line file), open only that group's headings, and
+read every matched note in full. Never
 apply a rule from its slug alone; obey its Use when / avoid when. 29 notes
 are contested and show both sides: take the position the surrounding
 codebase already follows, and say which you took. No match?
@@ -73,10 +74,15 @@ Deep: `../rust-crates/SKILL.md`
 One line each; the named deep skill carries the enforcement detail.
 
 - clippy pedantic, always — rust-review.
-- Workspace split into logical compilation units — rust-architecture.
+- Prefer a workspace split into logical compilation units when the project
+  has multiple concerns — rust-architecture (a one-shot tool stays plain
+  modules; see its YAGNI gate).
 - `anyhow` in binaries, `thiserror` in libraries — rust-crates.
-- Document every public trait/fn/struct with doc-tested examples —
-  rust-review.
+- Document every public trait/fn/struct; add compiled doc examples for
+  nontrivial public API — rust-review.
+- Prefer `Result` over panics: panic only on programmer error, and use
+  `unwrap()` only in tiny, visible guarantee scopes — idioms
+  (`panic-only-unrecoverable`, `unwrap-in-tiny-scopes`).
 - Integration and e2e tests over unit tests; test OUR functionality,
   never third-party behaviour — rust-testing.
 - Always red/green TDD; verify the tests were not edited to pass —
@@ -84,7 +90,8 @@ One line each; the named deep skill carries the enforcement detail.
 - cargo-mutants on core domain logic — rust-testing.
 - cargo-audit + cargo-machete: dependencies updated and clean —
   rust-crates.
-- Prefer fluent chaining when it reads clearly — idioms.
+- Prefer fluent chaining when it reads clearly — idioms
+  (`builder-setters-consume-self`, `de-nest-combinator-chains`).
 - Encode invariants in the type system where possible: typestate,
   `try_from`, newtypes — idioms.
 - Newtype key values, validated at construction — idioms
