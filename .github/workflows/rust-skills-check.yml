@@ -1,0 +1,22 @@
+name: rust-skills checks
+
+on:
+  push:
+    paths:
+      - "dot_agents/skills/rust-*/**"
+      - ".github/workflows/rust-skills-check.yml"
+  pull_request:
+    paths:
+      - "dot_agents/skills/rust-*/**"
+      - ".github/workflows/rust-skills-check.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # rustc powers check_corpus.py's edition-2024 compile gate; without it
+      # the script degrades to a warning, so pin stable explicitly.
+      - uses: dtolnay/rust-toolchain@stable
+      - run: python3 dot_agents/skills/rust-taste/scripts/check_corpus.py
+      - run: python3 dot_agents/skills/rust-taste/scripts/check_skills.py

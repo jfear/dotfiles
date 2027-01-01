@@ -2,6 +2,7 @@
 # $HOME or dot `chezmoi add`). Keep this list in sync with non-config files.
 AGENTS.md
 README.md
+.github
 chezmoi.toml.example
 .secrets-allowlist
 .githooks
