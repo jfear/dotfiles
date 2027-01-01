@@ -51,7 +51,23 @@ chezmoi's source directory**: the untracked local
   `description` states *when* to use it; keep bodies short and actionable.
   Validate catalogs with
   `python3 ~/.agents/skills/maintaining-repo-index/scripts/index_check.py <root>`;
-  load skill edits via `/reload` or a fresh session.
+  load skill edits via `/reload` or a fresh session. The six `rust-*` skills
+  are one suite (rust-taste hub + rust-review/architecture/patterns/crates/
+  testing) and must install together — they cross-link via
+  `../rust-<sibling>/references/...`. The idiom/pattern/architecture corpora
+  under their `references/` are vendored from the owner's pkm vault
+  (<https://github.com/jfear/pkm>; provenance headers cite it by URL+commit,
+  never a local path); regenerate with
+  `dot_agents/skills/rust-taste/scripts/vendor_corpus.py` (verify with
+  `check_corpus.py` — which also compiles every non-`rust,ignore` code block
+  under edition 2024 — and, for front doors/cross-skill links/frontmatter/
+  index metadata, `check_skills.py`; the scripts are maintenance-only and
+  never run by consuming agents; `.github/workflows/rust-skills-check.yml`
+  runs both on push/PR). Edition-2024 syntax repairs to vendored blocks live
+  in `vendor_cleanup.py` (POSTPROCESS) so regeneration keeps them — fix the
+  vault note upstream and delete the entry once it catches up. The
+  `rust-review/references/extras/` notes adapt leonardomso/rust-skills (MIT)
+  — see that directory's `LICENSE-notes.md`.
 - `dot_config/openspec/` — OpenSpec `agentic-workflow` schema and Markdown
   templates (also merged from `~/Projects/agent-skills`). Schema prose copied
   verbatim; `schema.yaml` carries a `# yamllint disable rule:line-length`

@@ -1,0 +1,3 @@
+vault: https://github.com/jfear/pkm
+vault commit: 6dee47b @ 2026-12-31
+idioms=161 patterns=36 architecture=14 cut_rows=73

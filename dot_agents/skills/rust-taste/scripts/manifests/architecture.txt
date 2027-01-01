@@ -1,0 +1,14 @@
+actor-single-writer-in-rust
+clean-architecture-in-rust
+core-plus-thin-clients-in-rust
+dependency-rule-family-compared
+elm-architecture-in-rust
+event-sourcing-cqrs-in-rust
+fcis-in-rust
+hexagonal-in-rust
+layered-in-rust
+onion-in-rust
+pipes-and-filters-in-rust
+plugin-microkernel-in-rust
+sans-io-in-rust
+vertical-slice-in-rust
