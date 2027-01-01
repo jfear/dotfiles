@@ -1,0 +1,78 @@
+<!-- Vendored from the pkm vault: projects/rust-idioms/rust-idioms-ledger.md cut rows (vault 6dee47b @ 2026-12-31). -->
+# Idiom rules that were seen and deliberately dropped
+The rust-idioms Wave A scan considered these 73 concepts and cut them
+with the recorded reason. Cite a line here to close a review debate:
+the rule is not missing, it was rejected — re-litigate in the vault.
+- **prefer-composition-over-inheritance** — generic glossary entry; Rust renderings are reserve-deref-for-smart-pointers and share-behavior-via-traits-not-struct-hierarchies
+- **hide-doc-example-boilerplate-in-helper-fn** — rustdoc minutiae; its own downside (assertions silently untested)
+- **split-serialization-layers-optics** — expository theory; the file itself says rarely used in Rust
+- **prototype-derive-clone** — `#[derive(Clone)]` is uncontroversial baseline
+- **facade-hides-subsystem** — both pattern books converge: a Rust facade is a plain module/struct, no ceremony to teach
+- **builder-vs-fluent-terminology** — terminology dispute, not a write-time rule; shape debate lives in the contested register
+- **construct-associated-types-concretely** — impl minutiae, no behavior effect
+- **avoid-unassigned-lets** — low-signal style
+- **group-generic-constraints** — rustfmt-adjacent formatting
+- **semantic-blank-lines** — cosmetic
+- **lowercase-hex-values** — cosmetic
+- **semicolon-on-unit-expressions** — clippy/style territory
+- **unused-params-in-default-impls** — minor idiom, low stakes
+- **doc-comment-form-items** — doc minutiae (golden-path line, definite articles)
+- **no-method-calls-on-closing-brackets** — cosmetic
+- **inline-format-args** — clippy::uninlined_format_args enforces
+- **import-layout-items** — grouping/nesting/self-prefix import cosmetics; the load-bearing part is no-glob-imports
+- **pattern-match-var-naming** — naming minutiae
+- **single-letter-generics** — naming minutiae
+- **code-ordering-items** — layout/ordering minutiae (impl-block order, derive order, field visibility order)
+- **mod-rs-over-foo-rs** — layout preference with no correctness content
+- **reverse-range** — trivia (`(0..n).rev()`)
+- **empty-singular-iterators** — convenience folded into treat-option-as-zero-or-one-iterator's caveat
+- **tuple-struct-variant-as-fn** — trivia
+- **compiler-error-dev-loop** — tooling workflow (cargo watch, sccache), not a code idiom
+- **box-fnonce-workaround** — obsolete since Rust 1.35
+- **liberal-assertions-never-macro** — project-specific (`stdx::never!`)
+- **project-path-string-types** — project-specific (`AbsPath`); OsString note kept in prose of wave-3 notes if needed
+- **faster-hash-collections** — project performance tweak
+- **boring-long-variable-names** — naming preference
+- **less-than-comparisons** — cosmetic preference
+- **no-ref-keyword** — match ergonomics made `ref` dead syntax; baseline
+- **empty-match-arms-unit** — cosmetic; and conflicts with return-ok-unit-explicitly's `{}` form
+- **type-ascription-over-turbofish** — cosmetic
+- **nested-helpers-at-end** — minor placement rule
+- **sentence-style-comments** — doc minutiae
+- **anyhow-format-err-style** — project choice; the position itself lives in the contested register (concrete-vs-erased errors)
+- **prefer-collect-over-from-iter** — clippy::from_iter_instead_of_collect enforces
+- **conversion-naming-prefixes** — naming minutiae (as_/to_/into_ cost prefixes)
+- **getter-naming-no-get-prefix** — naming minutiae
+- **iter-method-naming** — naming minutiae; the implementable part is implement-iterator-trio-for-collections
+- **number-fmt-traits** — bitformatter minutiae
+- **macro-authoring-hygiene** — macro-author compliance checklist (C-EVOCATIVE, C-ANYWHERE, …), not write-time Rust idioms
+- **api-naming-conventions** — C-CASE/C-WORD-ORDER/C-FEATURE naming hygiene
+- **publishing-metadata-compliance** — Cargo metadata, doc-test bookkeeping, licensing — out of scope per recipe Scope
+- **const-generics-array-length** — niche type-level-integer APIs; no transferable rule
+- **reference-object-view-wrappers** — bespoke ergonomics for one use case
+- **persistent-data-structures** — external-crate style; sibling crates duplicate the lesson
+- **nightly-coroutines** — nightly-only; fails the verification contract's stable-toolchain rule
+- **proc-macro-crate-split** — macro-authoring packaging minutiae
+- **doctest-doc-hygiene** — doc hygiene; the project schema already mandates runnable examples
+- **shadowing-explicit-mutability** — `let mut x = x;` is language trivia; covered by shadow-mut-as-immutable-after-setup
+- **crate-result-alias** — convention minutiae; alias content kept in error-result-at-root
+- **pub-sub-architecture** — architectural shape, not an atomic checkable rule
+- **layered-dataflow** — prose data-flow lesson, not a code rule
+- **type-classes-associated-types** — duplicate of abstract-factory-via-associated-types
+- **block-expression-scoping** — baseline Rust
+- **impl-into-string-args** — covered by accept-borrowed-types-in-signatures / let-callers-own-allocations
+- **hand-rolled-memento** — snapshot = `Clone` + caretaker Vec; kept in snapshot-state-with-serialize
+- **use-never-enum-for-impossible-values** — single source; cheats.rs cross-check flags uninhabited-type trickery as esoteric — demoted from wave 2 after cross-check
+- **mark-fns-const-where-possible** — ergonomics bonus, no correctness risk when forgotten
+- **commit-cargo-lock-policy** — build/infra choice, not a code idiom
+- **run-clippy-rustfmt-regularly** — tooling workflow; enforcement lives outside source
+- **doc-section-headings-panics-errors** — doc minutiae; same basis as cut doc-comment-form-items
+- **implement-iterator-marker-traits** — `DoubleEnded`/`ExactSize`/`Fused` are extras atop implement-iterator-trio-for-collections' core obligation
+- **thread-scope-borrowed-parallelism** — concurrency idiom outside the eight extraction sources' scope
+- **drop-order-underscore-pitfall** — `let _` vs `_x` vs `.drop()` timing is language trivia
+- **adversarial-third-party-impls** — advanced trait-authoring paranoia; cheats.rs itself marks it esoteric
+- **build-tuning-target-cpu-cgu-allocators** — build-level knobs, not write-time code idioms
+- **pass-small-structs-by-value** — ABI/perf minutiae; borrow idioms already covered
+- **semver-breaking-changes-table** — release-time reference; actionable part is mark-public-types-non-exhaustive
+- **match-enum-variants-basics** — basic language usage; covered by match-exhaustively-on-internal-enums
+- **test-discipline-rust-analyzer** — project test policy (minimal/marked tests, should_panic ban) not transferable
