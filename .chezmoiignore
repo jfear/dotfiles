@@ -8,3 +8,4 @@ chezmoi.toml.example
 .githooks
 shuck.toml
 .luarc.json
+.gitignore
