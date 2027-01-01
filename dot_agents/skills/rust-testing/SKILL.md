@@ -13,8 +13,9 @@ is decoration. Idiom notes cited below resolve under
 
 ## Test pyramid (policy)
 
-1. Integration and e2e FIRST: exercise the crate's public API (`tests/` at
-   the repo root) and the real binary's behaviour end to end.
+1. Integration and e2e FIRST: exercise the crate's public API (`tests/` at the
+   package root; in a workspace `crates/<crate>/tests/`) and the real binary's
+   behaviour end to end.
 2. Unit tests only for dense pure logic that integration cannot reach
    cheaply — parsers, validators, state transitions.
 3. NEVER test third-party functionality. Do not assert serde serialises
@@ -24,8 +25,9 @@ is decoration. Idiom notes cited below resolve under
 ## Red/green TDD workflow
 
 1. Write the failing test FIRST, named for the behaviour. Integration goes
-   under `tests/` at the repo root; a `#[cfg(test)]` module only for pure
-   units. Commit nothing yet.
+   under the package's `tests/` directory (the package root; in a workspace
+   `crates/<crate>/tests/`); a `#[cfg(test)]` module only for pure units.
+   Commit nothing yet.
 2. Run it. WATCH it fail with the expected failure mode — read the assert
    output, not just the exit code. Record the failure line in your work log.
 3. Implement the minimum to pass. Run again; green.
@@ -39,8 +41,8 @@ is decoration. Idiom notes cited below resolve under
 
 ## Layout
 
-- `tests/` — integration and e2e; public API only, used as a consumer uses
-  it.
+- `tests/` — integration and e2e at the package root (in a workspace,
+  `crates/<crate>/tests/`); public API only, used as a consumer uses it.
 - `#[cfg(test)] mod tests` — white-box units for pure logic.
 - Names read as specifications: `what_happens_when...` or
   `domain_condition_expectation` — e.g. `expired_token_returns_auth_error`.

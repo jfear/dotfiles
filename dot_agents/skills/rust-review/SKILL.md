@@ -19,7 +19,7 @@ opinions; delete them.
 
 ```
 cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -W clippy::pedantic -D warnings
+cargo clippy --workspace --all-targets --all-features -- -W clippy::pedantic -D warnings
 cargo test --workspace
 cargo machete            # unused deps; skip with a note if not installed
 cargo audit              # vulnerable deps; ditto
@@ -49,8 +49,11 @@ contracts, naming, lint policy, Cargo layout — are reviewed against
 29 notes are marked contested and show both positions. If a contested note
 applies, name the position the surrounding codebase already follows, state
 which position your finding takes, and why the diff's context picks it. A rule
-you expected but cannot find: check `references/dropped-rules.md` — the rule
-was seen and deliberately rejected; that closes the debate, do not invent it.
+you expected but cannot find: check `references/dropped-rules.md` — each row
+records why the rule was cut. A row marked **reopened** has a replacement note
+in `references/extras/` (currently `doc-section-headings-panics-errors` →
+`extras/rustdoc-error-panic-safety-sections.md`); otherwise the cut is settled
+and do not invent the rule.
 
 ### 3. Escalate beyond idioms
 

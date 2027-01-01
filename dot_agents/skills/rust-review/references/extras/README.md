@@ -27,8 +27,8 @@ project structure. Adapted from
   obs-no-secrets-in-logs, obs-library-facade, tracing-instrument-spans
 - **Unsafe** — unsafe-2024-extern-blocks, unsafe-use-maybeuninit,
   unsafe-manual-send-sync, unsafe-miri-in-ci
-- **Rustdoc** — rustdoc-error-panic-safety-sections,
-  rustdoc-links-and-examples
+- **Rustdoc** — rustdoc-error-panic-safety-sections (reopens the corpus-cut
+  `doc-section-headings-panics-errors`), rustdoc-links-and-examples
 - **Naming & lint policy** — name-no-weasel-words, lint-expect-over-allow,
   lint-cfg-check-and-missing-docs
 - **Project layout & Cargo** — proj-lib-main-split, proj-features-additive,
