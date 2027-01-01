@@ -13,9 +13,12 @@ resolve under `../../rust-review/references/idioms/`.
   items by name (`no-glob-imports.md`).
 - Workspace layout: one workspace at the repo root; shared deps pinned once
   in `[workspace.dependencies]`, members inherit via
-  `dep = { workspace = true }`.
-- Edition 2024 in every crate; `resolver = "2"` in the workspace root.
-- `rust-toolchain.toml` pins the exact toolchain; a build must not depend on
-  whichever toolchain the machine happens to have.
+  `<crate> = { workspace = true }`.
+- Edition 2024 in every crate; omit `resolver` (edition 2024 defaults to
+  resolver `"3"`) or set `resolver = "3"` at the workspace root — never
+  `resolver = "2"`.
+- `rust-toolchain.toml` pins the exact toolchain; published crates also
+  declare `rust-version` (MSRV), so a build does not depend on whichever
+  toolchain the machine happens to have.
 - A new dependency states its reason and expected compile-time impact in
   the change that adds it; no statement = finding.
