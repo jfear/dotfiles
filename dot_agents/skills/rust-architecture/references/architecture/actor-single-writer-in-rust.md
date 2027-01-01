@@ -139,7 +139,7 @@ for exactly which pieces live where.
   - `src/mailbox.rs:46-51` — `pub fn bounded<A>(buffer)` documented as "Creates
     a bounded mailbox for communicating between actors **with backpressure**",
     beside `unbounded` documented "**without** backpressure"[^3] — the
-    `per-connection-queue-backpressure` decision, spelled out at the
+    per-connection queue backpressure decision, spelled out at the
     constructor level.
   - `src/message.rs:47-61` —
     `pub trait Message<T>: Actor { type Reply; async fn handle(&mut self, msg, ctx) -> Self::Reply }`[^3]

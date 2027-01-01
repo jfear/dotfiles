@@ -127,7 +127,7 @@ three out: **granularity** (batch of records per pipe transit — paraseq's
 `Ordered` wrapper re-serializes them and its doc names the price, "head-of-line
 blocking on the slowest outstanding batch"[^5]), and **drain policy** (when a
 pipe is a per-client queue rather than an internal stage, the question becomes
-which message classes drop — `per-connection-queue-backpressure`).
+which message classes drop — the per-connection queue backpressure decision).
 
 ## Where it shows up
 
@@ -217,8 +217,6 @@ which message classes drop — `per-connection-queue-backpressure`).
 ## Related
 
 - [pipeline-composition-in-rust](../../../rust-patterns/references/patterns/pipeline-composition-in-rust.md) — the zero-cost pull rendering
-- `per-connection-queue-backpressure` — when the pipe is a per-client queue,
-  the drop policy is the decision
 - [fcis-in-rust](fcis-in-rust.md) — what the inside of a filter stage looks like
 - [actor-single-writer-in-rust](actor-single-writer-in-rust.md) — the addressed, stateful version of a stage
 - [software-architecture-moc](../architecture-moc.md) — consult table entry for streaming tools

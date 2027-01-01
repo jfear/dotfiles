@@ -26,6 +26,9 @@ FORBIDDEN_REFS = (
     "rust-design-patterns",
     "rust-design-patterns-ledger",
     "rust-design-patterns-recipe",
+    "daemon-attach-or-start-handshake",
+    "per-connection-queue-backpressure",
+    "snapshot-attach-not-event-replay",
 )
 
 POSTPROCESS: dict[str, list[tuple[str, str]]] = {
@@ -48,6 +51,12 @@ POSTPROCESS: dict[str, list[tuple[str, str]]] = {
          '  revisioned state out\n', ''),
         ('- `per-connection-queue-backpressure` — the writer-side rule that keeps a\n'
          '  single writer from stalling on slow readers\n', ''),
+        ('    beside `unbounded` documented "**without** backpressure"[^3] — the\n'
+         '    `per-connection-queue-backpressure` decision, spelled out at the\n'
+         '    constructor level.',
+         '    beside `unbounded` documented "**without** backpressure"[^3] — the\n'
+         '    per-connection queue backpressure decision, spelled out at the\n'
+         '    constructor level.'),
     ],
     "core-plus-thin-clients-in-rust": [
         ('The vault already settled the internal design of the hard instance of this\n'
@@ -73,6 +82,10 @@ POSTPROCESS: dict[str, list[tuple[str, str]]] = {
          '  wraps (single writer, commands in / revisioned state out)\n'
          '- `daemon-attach-or-start-handshake` — the price ticket of the protocol grade\n'
          '- `rust-gui-framework-tradeoffs` — how pushed events wake a client UI\n', ''),
+        ('  policy, and an event-delivery wake-up problem before your first feature\n'
+         '  (`daemon-attach-or-start-handshake`).',
+         '  policy, and an event-delivery wake-up problem before your first feature\n'
+         '  (an attach-or-start handshake).'),
     ],
     "elm-architecture-in-rust": [
         ('rendering decision is pushed out of the state machine entirely\n'
@@ -111,6 +124,24 @@ POSTPROCESS: dict[str, list[tuple[str, str]]] = {
          '  events on purpose\n'
          '- `snapshot-attach-not-event-replay` — epoch + revision: the coherence\n'
          "  protocol when you *don't* keep the log\n", ''),
+        ('state worth an audit log. A balance ledger exercises every invariant in one\n'
+         'screen, including the snapshot rule the session-core research settled for\n'
+         'clients (`snapshot-attach-not-event-replay`).',
+         'state worth an audit log. A balance ledger exercises every invariant in one\n'
+         'screen, including the snapshot rule for clients: attach to a revisioned\n'
+         'snapshot and re-snapshot on a gap, never replay the whole log.'),
+        ('- with **snapshot-attach-not-event-replay**: the client-coherence protocol for\n'
+         '  exactly this design\'s outputs — revisions on state-bearing messages,\n'
+         '  re-snapshot on gap, and the honesty rule that a core must refuse replay it',
+         '- with **snapshot-plus-revision attachment**: the client-coherence protocol for\n'
+         '  exactly this design\'s outputs — revisions on state-bearing messages,\n'
+         '  re-snapshot on gap, and the honesty rule that a core must refuse replay it'),
+    ],
+    "pipes-and-filters-in-rust": [
+        ('which message classes drop — `per-connection-queue-backpressure`).',
+         'which message classes drop — the per-connection queue backpressure decision).'),
+        ('- `per-connection-queue-backpressure` — when the pipe is a per-client queue,\n'
+         '  the drop policy is the decision\n', ''),
     ],
     "sans-io-in-rust": [
         ('- applies-to **session-core**: a command-in / revisioned-state-out core is\n'

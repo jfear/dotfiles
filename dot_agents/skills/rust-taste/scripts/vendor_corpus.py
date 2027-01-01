@@ -12,8 +12,9 @@ a silently changed corpus fails instead of half-vendoring.
 
 Transformations: vault frontmatter is replaced by a provenance comment;
 [[wikilinks]] are rewritten to relative paths inside the skills tree (plain
-text when the target is not vendored); nothing else is edited, so each note
-keeps its code fences and `## Sources` citations verbatim.
+text when the target is not vendored); vendor_cleanup.py then strips references
+to vault-only personal notes and project artifacts; each note keeps its code
+fences and `## Sources` citations verbatim.
 
 Usage:
     vendor_corpus.py [--vault PATH] [--manifests-out DIR]

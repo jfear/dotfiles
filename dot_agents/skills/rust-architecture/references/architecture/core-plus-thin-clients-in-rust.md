@@ -187,7 +187,7 @@ mechanism of a state-owning core (one task, messages in) see
   "have a library" — the extra crate boundary yes, the protocol no, the daemon
   never. Premature daemonization buys you an attach handshake, a versioning
   policy, and an event-delivery wake-up problem before your first feature
-  (`daemon-attach-or-start-handshake`).
+  (an attach-or-start handshake).
 - **Stateless tools.** A converter or pipeline has no shared mutable truth to
   protect; pipes-and-filters or FCIS alone suffice
   ([pipes-and-filters-in-rust](pipes-and-filters-in-rust.md), [fcis-in-rust](fcis-in-rust.md)).

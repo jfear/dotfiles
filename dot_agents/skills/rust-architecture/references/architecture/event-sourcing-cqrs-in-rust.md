@@ -79,8 +79,8 @@ Three invariants, all mechanically statable:
 
 Example honesty: the FASTQ scenario doesn't fit — a stream processor has no
 state worth an audit log. A balance ledger exercises every invariant in one
-screen, including the snapshot rule the session-core research settled for
-clients (`snapshot-attach-not-event-replay`).
+screen, including the snapshot rule for clients: attach to a revisioned
+snapshot and re-snapshot on a gap, never replay the whole log.
 
 ```rust,warn
 // Event sourcing as two functions and one append. `handle` decides
@@ -296,7 +296,7 @@ generic on the aggregate.
   state re-materialized per command instead of kept alive in a task — optimistic
   versioning replaces the mailbox's serialization
   ([actor-single-writer-in-rust](actor-single-writer-in-rust.md)).
-- with **snapshot-attach-not-event-replay**: the client-coherence protocol for
+- with **snapshot-plus-revision attachment**: the client-coherence protocol for
   exactly this design's outputs — revisions on state-bearing messages,
   re-snapshot on gap, and the honesty rule that a core must refuse replay it
   cannot serve; the framework's `Snapshot(n)` source is the same retreat,

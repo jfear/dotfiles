@@ -6,7 +6,7 @@ Maldonado (<https://github.com/leonardomso/rust-skills>), upstream commit
 
 > MIT License (c) 2025 Leonardo Maldonado — full text below.
 
-Rule bodies were **rewritten**, not copied, in this vault's voice; only short
+Rule bodies were **rewritten**, not copied, in this suite's voice; only short
 factual lists and tables were reformatted from upstream. Each note's
 `## Sources` section cites the upstream rule id (or ids, for merged notes)
 it was adapted from.
