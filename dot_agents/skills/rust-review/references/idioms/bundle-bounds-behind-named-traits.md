@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/bundle-bounds-behind-named-traits.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/bundle-bounds-behind-named-traits.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Name unwieldy bound lists as one trait with a blanket impl
 

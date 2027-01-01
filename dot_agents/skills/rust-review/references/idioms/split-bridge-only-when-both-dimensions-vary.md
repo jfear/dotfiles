@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/split-bridge-only-when-both-dimensions-vary.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/split-bridge-only-when-both-dimensions-vary.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Split a Bridge into two traits only when both dimensions genuinely vary
 

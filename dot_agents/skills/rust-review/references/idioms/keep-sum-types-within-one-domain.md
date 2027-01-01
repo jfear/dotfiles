@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/keep-sum-types-within-one-domain.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/keep-sum-types-within-one-domain.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Keep each enum within one domain family; split god-enums
 

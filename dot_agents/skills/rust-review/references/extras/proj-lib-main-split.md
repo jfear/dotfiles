@@ -27,7 +27,7 @@ Avoid when:
 
 ## Idiomatic
 
-```rust
+```rust,ignore
 // src/lib.rs — the crate that tests and every binary import.
 pub mod config;
 pub mod handlers;
@@ -40,7 +40,7 @@ pub fn run(config: Config) -> anyhow::Result<()> {
 }
 ```
 
-```rust
+```rust,ignore
 // src/main.rs — thin glue: parse, initialize, delegate. Everything
 // with real logic is reachable from tests/.
 use my_app::{Config, run};
@@ -51,7 +51,7 @@ fn main() -> anyhow::Result<()> {
 }
 ```
 
-```rust
+```rust,ignore
 // src/bin/migrate.rs — a second executable sharing the same library;
 // auto-discovered and named after the file, no Cargo.toml entry.
 use my_app::Config;
@@ -63,7 +63,7 @@ fn main() -> anyhow::Result<()> {
 }
 ```
 
-```rust
+```rust,ignore
 // tests/integration.rs — only possible because the logic lives in
 // the library crate.
 use my_app::{Config, run};
@@ -76,7 +76,7 @@ fn run_succeeds_with_a_test_config() {
 
 ## Non-idiomatic
 
-```rust
+```rust,ignore
 // src/main.rs — everything in the binary: config, database,
 // handlers. tests/integration.rs cannot import any of it (pub grants
 // nothing in a bin crate), so exercising this code means spawning the

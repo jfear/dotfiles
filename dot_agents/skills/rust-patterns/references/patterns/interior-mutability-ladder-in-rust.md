@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/interior-mutability-ladder-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/interior-mutability-ladder-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Interior-mutability ladder in Rust — one need, five rungs: every shared-mutability type is an `UnsafeCell` with an enforcement mechanism bolted on, so pick the cheapest mechanism your access shape and thread boundary allow
 

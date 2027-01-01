@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/implement-std-iterator-trait.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/implement-std-iterator-trait.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Implement `std::iter::Iterator` (just `next`) for custom traversal; never invent a private Iterator interface
 

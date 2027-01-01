@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/convert-foreign-errors-early.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/convert-foreign-errors-early.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Convert foreign-crate errors into the crate-local `Error` at the first boundary
 
@@ -74,7 +74,8 @@ fn read_port() -> Result<u16, Error> {
 }
 
 fn main() {
-    env::set_var("PORT", "80x0");
+    // SAFETY: single-threaded example; nothing else reads the env.
+    unsafe { env::set_var("PORT", "80x0") };
     let err = read_port().err().expect("80x0 is not a port");
     let msg = err.to_string();
     assert!(msg.contains("PORT"));
@@ -116,9 +117,10 @@ fn read_port() -> Result<u16, Error> {
 }
 
 fn main() {
-    env::remove_var("PORT");
+    // SAFETY: single-threaded example; nothing else reads the env.
+    unsafe { env::remove_var("PORT") };
     let missing = read_port().err().expect("unset PORT must fail");
-    env::set_var("PORT", "80x0");
+    unsafe { env::set_var("PORT", "80x0") };
     let unparseable = read_port().err().expect("80x0 is not a port");
     assert_eq!(missing.to_string(), "cannot determine port: variable was not set");
     println!("{unparseable}");

@@ -1,4 +1,4 @@
-<!-- Vendored from the pkm vault: projects/rust-idioms/rust-idioms-ledger.md cut rows (vault 6dee47b @ 2026-12-31). -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): projects/rust-idioms/rust-idioms-ledger.md cut rows (commit 6dee47b @ 2026-12-31). -->
 # Idiom rules that were seen and deliberately dropped
 The rust-idioms Wave A scan considered these 73 concepts and cut them
 with the recorded reason. Cite a line here to close a review debate: the

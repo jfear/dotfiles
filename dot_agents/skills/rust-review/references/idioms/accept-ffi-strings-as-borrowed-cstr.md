@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/accept-ffi-strings-as-borrowed-cstr.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/accept-ffi-strings-as-borrowed-cstr.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Accept C strings by converting the raw pointer to `&CStr` in one minimal unsafe block
 
@@ -45,8 +45,7 @@ use std::ffi::{CStr, CString, c_char};
 ///
 /// `msg` must be non-null, point to a valid, NUL-terminated C string that is
 /// not mutated for the duration of this call.
-#[no_mangle]
-pub unsafe extern "C" fn mylib_log(msg: *const c_char) -> usize {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mylib_log(msg: *const c_char) -> usize {
     // SAFETY: the caller guarantees the `# Safety` contract above; this is
     // the only raw-pointer read of `msg` in the crate.
     let msg: &CStr = unsafe { CStr::from_ptr(msg) };
@@ -76,10 +75,9 @@ use std::ptr;
 /// verbose, and contains a subtle bug". It compiles; at runtime the
 /// `CString` reads one uninitialized byte (the bug is walked through in
 /// the prose below — this block is compile-only, on purpose).
-#[no_mangle]
-pub unsafe extern "C" fn mylib_log(msg: *const c_char) -> usize {
-    extern "C" {
-        fn strlen(s: *const c_char) -> usize;
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mylib_log(msg: *const c_char) -> usize {
+    unsafe extern "C" {
+        unsafe fn strlen(s: *const c_char) -> usize;
     }
     let msg_len = strlen(msg);
     let mut msg_data = Vec::with_capacity(msg_len + 1);

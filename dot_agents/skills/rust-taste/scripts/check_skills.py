@@ -36,6 +36,9 @@ FORBIDDEN_RES = [
     re.compile(rf"(?<![a-z0-9-]){re.escape(ref)}(?![a-z0-9-])")
     for ref in FORBIDDEN_REFS
 ]
+# Public-repo hygiene: local vault checkout locations must not be named;
+# the provenance headers link the vault by its GitHub URL instead.
+PERSONAL_PATH_RES = [re.compile(r"~/Projects/")]
 
 errors: list[str] = []
 
@@ -107,6 +110,10 @@ def check_links(path: Path) -> None:
     for rx in FORBIDDEN_RES:
         if rx.search(prose):
             errors.append(f"{path}: vault-only reference {rx.pattern}")
+    # personal checkout paths anywhere (comments included)
+    for rx in PERSONAL_PATH_RES:
+        if rx.search(text):
+            errors.append(f"{path}: personal home path ({rx.pattern})")
 
 
 def main() -> int:

@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/vertical-slice-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/vertical-slice-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Vertical slice architecture in Rust — the cut is by use case, not by direction: a slice is one module owning its request, logic, handler, and tests; the language gives the cohesion for free and polices the isolation only where a slice becomes a crate
 

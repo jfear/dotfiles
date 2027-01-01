@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/prefer-enum-state-machines-over-state-objects.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/prefer-enum-state-machines-over-state-objects.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Render closed state machines as enums with `match`; box `dyn State` only for open sets
 

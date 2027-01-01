@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/contained-mutability-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/contained-mutability-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Contained mutability in Rust — share the service, hide the lock: private fields plus interior mutability behind `&self` methods give shared mutable state with its invariants policed at one choke point
 

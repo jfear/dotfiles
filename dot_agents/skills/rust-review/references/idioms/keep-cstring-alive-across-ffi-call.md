@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/keep-cstring-alive-across-ffi-call.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/keep-cstring-alive-across-ffi-call.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Bind the `CString` to a variable outliving the FFI call; pass `Vec<u8>` when C may write
 
@@ -35,10 +35,10 @@ Avoid when:
 ```rust
 use std::ffi::{CString, c_char, c_int};
 
-extern "C" {
-    fn strlen(s: *const c_char) -> usize;
-    fn puts(s: *const c_char) -> c_int;
-    fn getcwd(buf: *mut c_char, size: usize) -> *mut c_char;
+unsafe extern "C" {
+    unsafe fn strlen(s: *const c_char) -> usize;
+    unsafe fn puts(s: *const c_char) -> c_int;
+    unsafe fn getcwd(buf: *mut c_char, size: usize) -> *mut c_char;
 }
 
 /// Rust to C, read-only: the binding owns the buffer and outlives every use

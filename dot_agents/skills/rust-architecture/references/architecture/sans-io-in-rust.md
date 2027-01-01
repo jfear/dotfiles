@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/sans-io-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/sans-io-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Sans-I/O in Rust — no syscalls and no clock reads inside the machine: bytes and instants go in, effects come out as values for a driver you write; every serious Rust transport library is built this way, and your CLI isn't
 

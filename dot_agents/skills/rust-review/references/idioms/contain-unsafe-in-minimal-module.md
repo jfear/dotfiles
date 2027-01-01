@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/contain-unsafe-in-minimal-module.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/contain-unsafe-in-minimal-module.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Confine `unsafe` to the smallest module that upholds the invariants, behind a safe façade
 
@@ -42,8 +42,8 @@ use std::ffi::{CStr, CString};
 // The crate's entire unsafe surface: one module that upholds the raw
 // invariants and exposes a minimal, documented interface.
 mod ffi {
-    extern "C" {
-        fn strlen(s: *const std::ffi::c_char) -> usize;
+    unsafe extern "C" {
+        unsafe fn strlen(s: *const std::ffi::c_char) -> usize;
     }
 
     /// Byte length of a foreign C string, excluding the NUL terminator.
@@ -55,7 +55,7 @@ mod ffi {
     pub(super) unsafe fn foreign_len(ptr: *const std::ffi::c_char) -> usize {
         // SAFETY: `strlen` demands exactly this function's `# Safety`
         // contract, which the caller has guaranteed to us.
-        strlen(ptr)
+        unsafe { strlen(ptr) }
     }
 }
 
@@ -80,14 +80,14 @@ fn main() {
 use std::ffi::{CStr, CString};
 
 // No containment: the raw operations sit in a free-floating `unsafe fn`
-// whose whole body is an unsafe context, so every caller inherits the
-// invariants and the audit surface is the entire function.
+// whose contract nothing checks at the boundary, so every caller
+// inherits the invariants and the audit surface is the whole body.
 unsafe fn word_report(word: *const std::ffi::c_char) -> String {
-    extern "C" {
-        fn strlen(s: *const std::ffi::c_char) -> usize;
+    unsafe extern "C" {
+        unsafe fn strlen(s: *const std::ffi::c_char) -> usize;
     }
-    let len = strlen(word);
-    let text = CStr::from_ptr(word).to_string_lossy().to_uppercase();
+    let len = unsafe { strlen(word) };
+    let text = unsafe { CStr::from_ptr(word) }.to_string_lossy().to_uppercase();
     format!("{text} ({len} bytes)")
 }
 

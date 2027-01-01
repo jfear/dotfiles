@@ -31,7 +31,47 @@ FORBIDDEN_REFS = (
     "snapshot-attach-not-event-replay",
 )
 
+# Edition-2024 syntax repairs for the vendored code blocks (upstream fix
+# belongs in the vault notes; delete an entry once the vault catches up —
+# postprocess() fails loudly when an expected passage is gone). The suite
+# mandates `edition = "2024"` (rust-crates), so every vendored block must
+# compile under it: bare `#[no_mangle]` and bare `extern` blocks became
+# hard errors, `unsafe fn` bodies are no longer implicit unsafe contexts,
+# and `env::{set_var,remove_var}` became unsafe.
 POSTPROCESS: dict[str, list[tuple[str, str]]] = {
+    "contain-unsafe-in-minimal-module": [
+        ('        // contract, which the caller has guaranteed to us.\n'
+         '        strlen(ptr)\n',
+         '        // contract, which the caller has guaranteed to us.\n'
+         '        unsafe { strlen(ptr) }\n'),
+        ('// No containment: the raw operations sit in a free-floating `unsafe fn`\n'
+         '// whose whole body is an unsafe context, so every caller inherits the\n'
+         '// invariants and the audit surface is the entire function.',
+         '// No containment: the raw operations sit in a free-floating `unsafe fn`\n'
+         '// whose contract nothing checks at the boundary, so every caller\n'
+         '// inherits the invariants and the audit surface is the whole body.'),
+        ('    let len = strlen(word);\n'
+         '    let text = CStr::from_ptr(word).to_string_lossy().to_uppercase();',
+         '    let len = unsafe { strlen(word) };\n'
+         '    let text = unsafe { CStr::from_ptr(word) }.to_string_lossy().to_uppercase();'),
+    ],
+    "convert-foreign-errors-early": [
+        ('fn main() {\n    env::set_var("PORT", "80x0");\n    let err = read_port()',
+         'fn main() {\n    // SAFETY: single-threaded example; nothing else reads the env.\n'
+         '    unsafe { env::set_var("PORT", "80x0") };\n    let err = read_port()'),
+        ('    env::remove_var("PORT");\n    let missing = read_port()',
+         '    // SAFETY: single-threaded example; nothing else reads the env.\n'
+         '    unsafe { env::remove_var("PORT") };\n    let missing = read_port()'),
+        ('    env::set_var("PORT", "80x0");\n    let unparseable = read_port()',
+         '    unsafe { env::set_var("PORT", "80x0") };\n    let unparseable = read_port()'),
+    ],
+    "lazy-init-globals-with-once-lock": [
+        ('static mut LOG: Vec<String> = Vec::new();\n',
+         '// Since edition 2024 even this needs a waiver: `static_mut_refs` is\n'
+         '// deny-by-error, the idiom no longer compiles un-annotated.\n'
+         '#![allow(static_mut_refs)]\n'
+         'static mut LOG: Vec<String> = Vec::new();\n'),
+    ],
     "actor-single-writer-in-rust": [
         ('by message send.[^1] Erlang industrialized the practical subset. "Single writer"\n'
          'is the engineering phrasing the vault uses for the same invariant: exactly one\n'
@@ -258,6 +298,46 @@ POSTPROCESS: dict[str, list[tuple[str, str]]] = {
 }
 
 
+FENCE_RE = re.compile(r"^\s*(```|~~~)")
+NO_MANGLE_RE = re.compile(r"^(\s*)#\[no_mangle\]\s*$")
+EXTERN_OPEN_RE = re.compile(r'^(\s*)(pub )?extern "[A-Za-z0-9_-]+" \{$')
+EXTERN_CLOSE_RE = re.compile(r"^\s*\}\s*$")
+EXTERN_FN_RE = re.compile(r"^(\s*)(pub )?fn (?!unsafe |safe )")
+EXTERN_STATIC_RE = re.compile(r"^(\s*)(pub )?static (?!unsafe )")
+
+
+def fix_edition_2024(text: str) -> str:
+    """Rewrite edition-2021-only FFI spellings to their edition-2024 form
+    (inside code fences only): `#[unsafe(no_mangle)]`, `unsafe extern "C"`
+    blocks with every declared item explicitly marked `unsafe`."""
+    out: list[str] = []
+    in_fence = False
+    extern_indent: str | None = None
+    for line in text.splitlines(keepends=True):
+        if FENCE_RE.match(line):
+            in_fence = not in_fence
+            extern_indent = None
+            out.append(line)
+            continue
+        if not in_fence:
+            out.append(line)
+            continue
+        bare = line.rstrip("\n")
+        if extern_indent is not None:
+            if EXTERN_CLOSE_RE.match(bare) and bare.startswith(extern_indent):
+                extern_indent = None
+            else:
+                line = EXTERN_FN_RE.sub(r"\1\2unsafe fn ", line)
+                line = EXTERN_STATIC_RE.sub(r"\1\2unsafe static ", line)
+        elif EXTERN_OPEN_RE.match(bare):
+            extern_indent = EXTERN_OPEN_RE.match(bare).group(1)
+            line = line.replace("extern ", "unsafe extern ", 1)
+        elif NO_MANGLE_RE.match(bare):
+            line = NO_MANGLE_RE.sub(r"\1#[unsafe(no_mangle)]", line)
+        out.append(line)
+    return "".join(out)
+
+
 def postprocess(text: str, slug: str) -> str:
     """Apply the curated consumer-copy cleanup for one vendored slug."""
     for old, new in POSTPROCESS.get(slug, []):
@@ -266,6 +346,7 @@ def postprocess(text: str, slug: str) -> str:
                 f"vendor_cleanup: expected passage missing in {slug}: "
                 f"{old[:80]!r}")
         text = text.replace(old, new, 1)
+    text = fix_edition_2024(text)
     for ref in FORBIDDEN_REFS:
         if re.search(rf"(?<![a-z0-9-]){re.escape(ref)}(?![a-z0-9-])", text):
             raise SystemExit(

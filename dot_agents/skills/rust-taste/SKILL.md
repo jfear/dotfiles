@@ -50,7 +50,7 @@ Deep: `../rust-patterns/SKILL.md`
 Triggers: error types, borrow-checker fights, builder vs Option-params,
 dyn vs generic, newtype design. Search
 `../rust-review/references/idioms-moc.md` for the matching `##` decision group
-(do not load the whole 470-line file), open only that group's headings, and
+(do not load the whole map), open only that group's headings, and
 read every matched note in full. Never
 apply a rule from its slug alone; obey its Use when / avoid when. 29 notes
 are contested and show both sides: take the position the surrounding

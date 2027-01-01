@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/on-stack-dynamic-dispatch-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/on-stack-dynamic-dispatch-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # On-stack dynamic dispatch in Rust — one ascription buys the vtable: `let r: &mut dyn Trait = if … else …` dispatches between implementors with no heap and no monomorphization, though whether to erase at all rather than go generic is the contested seam *(contested)*
 

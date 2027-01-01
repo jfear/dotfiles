@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/export-opaque-pointer-apis.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/export-opaque-pointer-apis.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Export encapsulated state as a Rust-owned opaque pointer; keep transactional data transparent
 
@@ -56,16 +56,14 @@ pub struct MyDb {
 }
 
 /// Open: Rust allocates; the user receives a pointer and never a layout.
-#[no_mangle]
-pub extern "C" fn mydb_open() -> *mut MyDb {
+#[unsafe(no_mangle)]pub extern "C" fn mydb_open() -> *mut MyDb {
     Box::into_raw(Box::new(MyDb { entries: BTreeMap::new() }))
 }
 
 /// # Safety
 /// `db` must come from `mydb_open` and not be closed yet; each `dptr` must
 /// be `dsize` readable bytes, valid for this call.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_store(db: *mut MyDb, key: Datum, value: Datum) -> i32 {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_store(db: *mut MyDb, key: Datum, value: Datum) -> i32 {
     let db = unsafe { &mut *db };
     let key = unsafe { std::slice::from_raw_parts(key.dptr, key.dsize) }.to_vec();
     let value = unsafe { std::slice::from_raw_parts(value.dptr, value.dsize) }.to_vec();
@@ -79,8 +77,7 @@ pub unsafe extern "C" fn mydb_store(db: *mut MyDb, key: Datum, value: Datum) -> 
 /// # Safety
 /// `db` must come from `mydb_open` and not be closed yet; `key` as above;
 /// `buf` must have `cap` writable bytes.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_fetch(
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_fetch(
     db: *const MyDb,
     key: Datum,
     buf: *mut u8,
@@ -102,8 +99,7 @@ pub unsafe extern "C" fn mydb_fetch(
 ///
 /// # Safety
 /// `db` must be the pointer from `mydb_open`, used no more after this.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_close(db: *mut MyDb) {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_close(db: *mut MyDb) {
     drop(unsafe { Box::from_raw(db) });
 }
 
@@ -151,15 +147,13 @@ pub struct MyDbIter<'a> {
     next: usize,
 }
 
-#[no_mangle]
-pub extern "C" fn mydb_open() -> *mut MyDb {
+#[unsafe(no_mangle)]pub extern "C" fn mydb_open() -> *mut MyDb {
     Box::into_raw(Box::new(MyDb { keys: BTreeSet::new() }))
 }
 
 /// # Safety
 /// `db` must be a live pointer from `mydb_open`.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_add(db: *mut MyDb, key: Datum) -> i32 {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_add(db: *mut MyDb, key: Datum) -> i32 {
     let db = unsafe { &mut *db };
     let key = unsafe { std::slice::from_raw_parts(key.dptr, key.dsize) }.to_vec();
     db.keys.insert(key);
@@ -169,8 +163,7 @@ pub unsafe extern "C" fn mydb_add(db: *mut MyDb, key: Datum) -> i32 {
 /// # Safety
 /// `db` must stay live for as long as the returned iterator is used — a rule
 /// this signature cannot state, because the borrow becomes `'static` here.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_iter_new(db: *const MyDb) -> *mut MyDbIter<'static> {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_iter_new(db: *const MyDb) -> *mut MyDbIter<'static> {
     // SAFETY: widening the borrow to `'static` is the deliberate damage:
     // from this line on, nothing in the API remembers the iterator had an
     // owner.
@@ -181,8 +174,7 @@ pub unsafe extern "C" fn mydb_iter_new(db: *const MyDb) -> *mut MyDbIter<'static
 /// # Safety
 /// `iter` must come from `mydb_iter_new` and still be live; `key_out` must
 /// be writable for this call.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_iter_next(iter: *mut MyDbIter<'static>, key_out: *mut Datum) -> i32 {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_iter_next(iter: *mut MyDbIter<'static>, key_out: *mut Datum) -> i32 {
     let iter = unsafe { &mut *iter };
     match iter.owner.iter().nth(iter.next) {
         Some(key) => {
@@ -198,15 +190,13 @@ pub unsafe extern "C" fn mydb_iter_next(iter: *mut MyDbIter<'static>, key_out: *
 
 /// # Safety
 /// `iter` from `mydb_iter_new`, used no more.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_iter_del(iter: *mut MyDbIter<'static>) {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_iter_del(iter: *mut MyDbIter<'static>) {
     drop(unsafe { Box::from_raw(iter) });
 }
 
 /// # Safety
 /// `db` from `mydb_open`, used no more after this.
-#[no_mangle]
-pub unsafe extern "C" fn mydb_close(db: *mut MyDb) {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn mydb_close(db: *mut MyDb) {
     drop(unsafe { Box::from_raw(db) });
 }
 

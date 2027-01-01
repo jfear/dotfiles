@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/consolidate-exported-types-into-one-wrapper.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/consolidate-exported-types-into-one-wrapper.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Fold related exported types into one opaque wrapper to erase cross-type lifetime risk
 
@@ -65,16 +65,14 @@ impl MySetWrapper {
     }
 }
 
-#[no_mangle]
-pub extern "C" fn myset_new() -> *mut MySetWrapper {
+#[unsafe(no_mangle)]pub extern "C" fn myset_new() -> *mut MySetWrapper {
     Box::into_raw(Box::new(MySetWrapper { set: BTreeSet::new(), iter_next: 0 }))
 }
 
 /// # Safety
 /// `set` must come from `myset_new` and not be freed yet; `key` must be
 /// `key_len` readable bytes valid for this call.
-#[no_mangle]
-pub unsafe extern "C" fn myset_add(set: *mut MySetWrapper, key: *const u8, key_len: usize) -> i32 {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn myset_add(set: *mut MySetWrapper, key: *const u8, key_len: usize) -> i32 {
     let set = unsafe { &mut *set };
     let key = unsafe { std::slice::from_raw_parts(key, key_len) }.to_vec();
     set.set.insert(key);
@@ -101,8 +99,7 @@ fn copy_key(key: Option<&Vec<u8>>, buf: *mut u8, cap: usize) -> i32 {
 ///
 /// # Safety
 /// `set` must come from `myset_new`; `buf` must have `cap` writable bytes.
-#[no_mangle]
-pub unsafe extern "C" fn myset_first_key(set: *mut MySetWrapper, buf: *mut u8, cap: usize) -> i32 {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn myset_first_key(set: *mut MySetWrapper, buf: *mut u8, cap: usize) -> i32 {
     let set = unsafe { &mut *set };
     copy_key(set.first_key(), buf, cap)
 }
@@ -112,16 +109,14 @@ pub unsafe extern "C" fn myset_first_key(set: *mut MySetWrapper, buf: *mut u8, c
 ///
 /// # Safety
 /// `set` must come from `myset_new`; `buf` must have `cap` writable bytes.
-#[no_mangle]
-pub unsafe extern "C" fn myset_next_key(set: *mut MySetWrapper, buf: *mut u8, cap: usize) -> i32 {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn myset_next_key(set: *mut MySetWrapper, buf: *mut u8, cap: usize) -> i32 {
     let set = unsafe { &mut *set };
     copy_key(set.next_key(), buf, cap)
 }
 
 /// # Safety
 /// `set` must be the pointer from `myset_new`, used no more after this.
-#[no_mangle]
-pub unsafe extern "C" fn myset_free(set: *mut MySetWrapper) {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn myset_free(set: *mut MySetWrapper) {
     drop(unsafe { Box::from_raw(set) });
 }
 

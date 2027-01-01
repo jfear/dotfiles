@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/event-sourcing-cqrs-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/event-sourcing-cqrs-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Event sourcing + CQRS in Rust — current state is a fold over an append-only log of past-tense enums: the best audit story money can buy and the most expensive way to update a row, and the CQRS half is a second, separately-priced decision
 

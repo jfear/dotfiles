@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/map-rust-errors-to-ffi-int-codes.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/map-rust-errors-to-ffi-int-codes.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Map Rust error enums to C integer codes, with a description accessor at the boundary
 
@@ -92,8 +92,7 @@ fn stash(err: DbError) -> c_int {
 ///
 /// # Safety
 /// `path` must be a valid, NUL-terminated C string for this call.
-#[no_mangle]
-pub unsafe extern "C" fn db_open(path: *const c_char) -> c_int {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn db_open(path: *const c_char) -> c_int {
     // SAFETY: caller promises a valid NUL-terminated path.
     let path = unsafe { CStr::from_ptr(path) };
     match File::open(path.to_string_lossy().into_owned()) {
@@ -103,23 +102,21 @@ pub unsafe extern "C" fn db_open(path: *const c_char) -> c_int {
 }
 
 /// Write to the database, which is read-only in this demo.
-#[no_mangle]
-pub extern "C" fn db_write() -> c_int {
+#[unsafe(no_mangle)]pub extern "C" fn db_write() -> c_int {
     stash(DbError::ReadOnly)
 }
 
 /// Detail text for the last failure on this thread, NULL if none. Borrowed:
 /// valid until the next failure on the same thread.
-#[no_mangle]
-pub extern "C" fn db_error_description() -> *const c_char {
+#[unsafe(no_mangle)]pub extern "C" fn db_error_description() -> *const c_char {
     LAST_ERROR.with(|slot| match slot.borrow().as_ref() {
         Some(message) => message.as_ptr(),
         None => ptr::null(),
     })
 }
 
-extern "C" {
-    fn puts(s: *const c_char) -> c_int;
+unsafe extern "C" {
+    unsafe fn puts(s: *const c_char) -> c_int;
 }
 
 fn main() {
@@ -168,8 +165,7 @@ fn open_database(path: &str) -> Result<File, std::io::Error> {
 ///
 /// # Safety
 /// `path` must be a valid, NUL-terminated C string for this call.
-#[no_mangle]
-pub unsafe extern "C" fn db_open(path: *const c_char) -> bool {
+#[unsafe(no_mangle)]pub unsafe extern "C" fn db_open(path: *const c_char) -> bool {
     // SAFETY: caller promises a valid NUL-terminated path.
     let path = unsafe { CStr::from_ptr(path) };
     // Panics on failure. Unwinding out of an `extern "C"` frame aborts the

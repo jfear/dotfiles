@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/combinator-idioms-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/combinator-idioms-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Combinator idioms for `Option` and `Result` in Rust — the two effect types compose like values: `map` transforms the inside, `and_then`/`or_else` sequence the effects, defaults are lazy, and a failed `collect` hands you the first error
 

@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/simple-factory-function-returns-enum-or-dyn.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/simple-factory-function-returns-enum-or-dyn.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Use a plain factory function returning an enum or `Box<dyn Trait>` when the product choice is runtime input
 

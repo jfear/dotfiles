@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/release-resources-in-drop.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/release-resources-in-drop.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Release resources in `Drop` (RAII guards), not in `finally` blocks or manual release calls
 

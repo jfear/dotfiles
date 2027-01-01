@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/pipeline-composition-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/pipeline-composition-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Pipeline composition in Rust — the pipeline is an iterator chain, not a framework: lazy combinators fuse the stages, generic `Fn` bounds are the stage slots, and a generic parameter re-specializes the whole program at compile time
 

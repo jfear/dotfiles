@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/facade-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/facade-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Facade in Rust — mostly eaten by the language: modules and crates are the facade; a facade object stays only when the orchestration has state
 

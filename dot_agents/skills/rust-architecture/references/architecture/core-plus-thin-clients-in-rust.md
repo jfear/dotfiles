@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/core-plus-thin-clients-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/core-plus-thin-clients-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Core with thin clients — not a peer architecture but the topology the others live inside; the one real Rust decision is whether the core's face is a library API or a versioned protocol
 

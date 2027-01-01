@@ -56,7 +56,7 @@ fn main() {
 
 ## Non-idiomatic
 
-```rust
+```rust,ignore
 // The 2021 spelling: accepted before edition 2024, a hard error in it.
 // Nothing tells a reviewer that this signature is an unverifiable
 // promise about the outside world.

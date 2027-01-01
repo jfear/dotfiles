@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/mem-take-replace-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/mem-take-replace-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # `mem::take`/`mem::replace` in Rust — the borrow checker's sanctioned artifact swap: leave a cheap placeholder where the value was and carry the original out owned; when mutability was only setup, close that door too with a nested block or a rebind
 

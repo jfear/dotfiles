@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/prefer-vec-over-std-linkedlist.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/prefer-vec-over-std-linkedlist.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Default to `Vec` (`VecDeque` at both ends); `std::LinkedList` only when O(1) splicing is proven necessary
 

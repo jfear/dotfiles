@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/plugin-microkernel-in-rust.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/plugin-microkernel-in-rust.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Plugin / microkernel in Rust — the kernel is a dispatcher and the whole design is the boundary: nushell draws it around a child process, extism inside the process at the wasm sandbox; a trait-object registry is the same shape with no boundary, which is honest but is not a plugin system
 

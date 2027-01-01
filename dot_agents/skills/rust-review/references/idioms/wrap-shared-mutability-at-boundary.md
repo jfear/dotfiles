@@ -1,5 +1,5 @@
-<!-- Vendored from the pkm vault: notes/wrap-shared-mutability-at-boundary.md (vault 6dee47b @ 2026-12-31). Regenerate with
-     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault note, never this copy. -->
+<!-- Vendored from pkm (https://github.com/jfear/pkm): notes/wrap-shared-mutability-at-boundary.md (commit 6dee47b @ 2026-12-31). Regenerate with
+     rust-taste/scripts/vendor_corpus.py — edit the vault note upstream, never this copy. -->
 
 # Confine `Arc<Mutex<_>>` inside a newtype; raw lock fields are not an API
 

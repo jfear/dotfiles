@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Vendor the three verified Rust corpora from the pkm vault into these skills.
 
-Sources (read-only): the pkm vault, default ~/Projects/pkm —
+Sources (read-only): a local clone of the pkm vault
+(https://github.com/jfear/pkm; default checkout ~/Projects/pkm) —
   - rust-idioms: 161 atomic compile-verified rule notes   -> rust-review
   - rust-design-patterns: 36 pattern notes                -> rust-patterns
   - rust-software-architecture: 14 architecture notes     -> rust-architecture
@@ -36,6 +37,7 @@ from vendor_cleanup import postprocess
 
 SKILLS = Path(__file__).resolve().parents[2]  # .../rust-taste/scripts -> skills root
 DEFAULT_VAULT = Path.home() / "Projects" / "pkm"
+VAULT_URL = "https://github.com/jfear/pkm"
 
 # corpus key -> output layout, relative to the repo root
 CORPORA = {
@@ -236,10 +238,10 @@ def main() -> None:
         body = rewrite_wikilinks(body, out_path, slug_to_dir, moc_outputs)
         body = postprocess(body, slug)
         header = (
-            f"<!-- Vendored from the pkm vault: notes/{slug}.md "
-            f"(vault {stamp}). Regenerate with\n"
-            f"     dot_agents/skills/rust-taste/scripts/vendor_corpus.py — edit the vault "
-            f"note, never this copy. -->\n\n"
+            f"<!-- Vendored from pkm ({VAULT_URL}): notes/{slug}.md "
+            f"(commit {stamp}). Regenerate with\n"
+            f"     rust-taste/scripts/vendor_corpus.py — edit the vault "
+            f"note upstream, never this copy. -->\n\n"
         )
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text(header + body, encoding="utf-8")
@@ -249,8 +251,8 @@ def main() -> None:
     cuts = ledger_cut(vault)
     dropped = corpus_dir("idioms").parent / "dropped-rules.md"
     lines = [
-        f"<!-- Vendored from the pkm vault: {LEDGERS['idioms']} cut rows "
-        f"(vault {stamp}). -->\n",
+        f"<!-- Vendored from pkm ({VAULT_URL}): {LEDGERS['idioms']} cut rows "
+        f"(commit {stamp}). -->\n",
         "# Idiom rules that were seen and deliberately dropped\n",
         f"The rust-idioms Wave A scan considered these {len(cuts)} concepts and cut them\n",
         "with the recorded reason. Cite a line here to close a review debate: the\n",
@@ -269,12 +271,8 @@ def main() -> None:
     for corpus, slugs in membership.items():
         (args.manifests_out / f"{corpus}.txt").write_text(
             "".join(f"{s}\n" for s in slugs), encoding="utf-8")
-    try:
-        vault_display = "~" / vault.relative_to(Path.home())
-    except ValueError:
-        vault_display = "<external vault>"
     (args.manifests_out / "GENERATED.txt").write_text(
-        f"vault: {vault_display}\nvault stamp: {stamp}\n"
+        f"vault: {VAULT_URL}\nvault commit: {stamp}\n"
         f"idioms={len(membership['idioms'])} patterns="
         f"{len(membership['patterns'])} architecture="
         f"{len(membership['architecture'])} cut_rows={len(cuts)}\n",
